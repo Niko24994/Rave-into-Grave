@@ -2576,6 +2576,20 @@ const festivals = [
     "anfahrt": "Adresse: Messegelände, 30521 Hannover, direkt an den Autobahnen A2 und A7 gelegen. Rund 39.000 Parkplätze stehen auf dem Messegelände zur Verfügung (Parkflächen P1-P10 am Nordeingang, weitere auf P11-P19 und P26-P33), zusätzlich der Waldparkplatz mit über 1.000 Plätzen nahe dem Südeingang. Zur genauen Parkplatzsituation am Festivaltag lohnt sich vorab ein Blick auf die Website oder Social-Media-Kanäle des Veranstalters."
   },
   {
+    "name": "HARD.NOISE FESTIVAL 2026",
+    "date": "2026-11-29",
+    "dateDisplay": "29. November 2026",
+    "location": "Burg Stickhausen, Detern",
+    "genre": [
+      "Hard Techno"
+    ],
+    "url": "https://hard-noise.de/",
+    "soldOut": false,
+    "description": "Hard Techno auf Burg Stickhausen — mit Kobosil, Negitiv, Neon Graveyard und weiteren.",
+    "lat": 53.2176097,
+    "lng": 7.643256
+  },
+  {
     "name": "HARDSHIFT FESTIVAL 2026",
     "date": "2026-12-04",
     "dateDisplay": "4. Dezember 2026",
