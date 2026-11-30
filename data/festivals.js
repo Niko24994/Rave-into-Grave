@@ -2590,6 +2590,20 @@ const festivals = [
     "lng": 7.643256
   },
   {
+    "name": "DEICHBRAND 2026",
+    "date": "2026-11-30",
+    "dateDisplay": "30. November 2026",
+    "location": "Seeflughafen Cuxhaven/Nordholz",
+    "genre": [
+      "Techno",
+      "Electronic",
+      "Rock"
+    ],
+    "url": "https://www.deichbrand.de",
+    "soldOut": false,
+    "description": "Festival am Nordsee-Deich in Cuxhaven — Techno, Rock und Meer in einem einzigartigen Setting."
+  },
+  {
     "name": "HARDSHIFT FESTIVAL 2026",
     "date": "2026-12-04",
     "dateDisplay": "4. Dezember 2026",
