@@ -1,4 +1,4 @@
-// Daten zuletzt aktualisiert: November 2026
+// Daten zuletzt aktualisiert: Dezember 2026
 // Automatisch gepflegt von scraper/fetch_festivals.js — manuelle Einträge bleiben erhalten.
 
 const festivals = [
@@ -2602,6 +2602,22 @@ const festivals = [
     "url": "https://www.deichbrand.de",
     "soldOut": false,
     "description": "Festival am Nordsee-Deich in Cuxhaven — Techno, Rock und Meer in einem einzigartigen Setting."
+  },
+  {
+    "name": "OPEN BEATZ 2026",
+    "date": "2026-12-03",
+    "dateDisplay": "3. Dezember 2026",
+    "location": "bei Herzogenaurach, Nürnberg",
+    "genre": [
+      "Techno",
+      "Hard Techno",
+      "EDM"
+    ],
+    "url": "https://www.openbeatz.de",
+    "soldOut": false,
+    "description": "Bayerisches Open-Air bei Nürnberg — hartes Line-up, mehrtägiges Camping, keine Kompromisse.",
+    "lat": 49.453872,
+    "lng": 11.077298
   },
   {
     "name": "HARDSHIFT FESTIVAL 2026",
