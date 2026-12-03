@@ -2653,6 +2653,18 @@ const festivals = [
     "anfahrt": "Adresse: Zur Hansemesse 1-2, 18106 Rostock. Aus Richtung Berlin über die A19, B105 und den Warnowtunnel (mautpflichtig), erste Ausfahrt Hansemesse, dann dem Parkleitsystem folgen; aus Richtung Hamburg über die A20 und den Westzubringer (B103). Mit der S-Bahn Richtung Warnemünde bis Bahnhof Lütten Klein (ca. 5 Minuten Fußweg). Rund 1.332 kostenpflichtige Parkplätze stehen zur Verfügung."
   },
   {
+    "name": "ARENA RAVE SUMMER FESTIVAL @ IGA PARK 2026",
+    "date": "2026-12-04",
+    "dateDisplay": "4. Dezember 2026",
+    "location": "Summer Festival @ Iga Park",
+    "genre": [
+      "Hard Techno"
+    ],
+    "url": "https://arena-rave.de/event/summer-festival-iga-park/",
+    "soldOut": false,
+    "description": "Angemietete Halle, großes Line-up — Arena Rave macht Station in Summer Festival @ Iga Park."
+  },
+  {
     "name": "TOXICATOR 2026",
     "date": "2026-12-05",
     "dateDisplay": "5. Dezember 2026",
