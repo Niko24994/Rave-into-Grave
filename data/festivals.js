@@ -2853,6 +2853,22 @@ const festivals = [
     "anfahrt": "Adresse: Kulturzentrum Johanniskirche, Johannisplatz 6/8, 02708 Löbau. Löbau ist laut Veranstalter gut mit Bus und Bahn im Nahverkehr erreichbar; die Kirche liegt in der Innenstadt. Mit dem Auto aus Richtung Bautzen über die B6 nach Löbau, dann über Weißenberger Straße/Poststraße zum Promenadenring und zum Nikolaiplatz — von dort sind es ca. 100 Meter. Der öffentliche Parkplatz am Nikolaiplatz ist kostenfrei (werktags ab 18 Uhr, samstags ab 14 Uhr, sonntags ganztägig); ein Behindertenparkplatz liegt direkt vor dem Gebäude am Johannisplatz."
   },
   {
+    "name": "NIBIRII FESTIVAL 2027",
+    "date": "2027-01-15",
+    "dateDisplay": "15. Januar 2027",
+    "location": "Düren, NRW",
+    "genre": [
+      "Techno",
+      "Hard Techno",
+      "Electronic"
+    ],
+    "url": "https://nibirii.com",
+    "soldOut": false,
+    "description": "NIBIRII in Düren — drei Tage Techno und Hard Techno für die NRW-Underground-Szene.",
+    "lat": 50.8031684,
+    "lng": 6.4820806
+  },
+  {
     "name": "TECHNO MEETS PSY INDOOR FESTIVAL 2027",
     "date": "2027-01-16",
     "dateDisplay": "16. Januar 2027",
@@ -3293,6 +3309,18 @@ const festivals = [
     "lng": 8.4034195,
     "about": "Hasardeur findet auf einem Autoschrottplatz in Karlsruhe statt — nach eigener Beschreibung „der mystischste Ort weit und breit\". Resident Adrian Mills lädt jährlich handverlesene Gäste ein und zieht damit rund 6.000 Besucher an, die den ganzen Tag über zwischen den Wracks feiern, gefolgt von Aftershows bis in den nächsten Morgen.",
     "anfahrt": "Adresse: Ottostraße 6, 76227 Karlsruhe (Auto-Böhler-Schrottplatz). Mit der Straßenbahnlinie 2 (Richtung Wolfartsweier) bis „Ostendstraße\" (ca. 10 Minuten Fußweg) oder mit Buslinie 42 (Richtung Hohenwettersbach) bis „Hauptfriedhof\" (ca. 15 Minuten Fußweg). Parkplätze in der Umgebung sind nur begrenzt vorhanden — der Veranstalter empfiehlt ausdrücklich den ÖPNV."
+  },
+  {
+    "name": "ARENA RAVE SUMMER FESTIVAL @ IGA PARK 2027",
+    "date": "2027-05-29",
+    "dateDisplay": "29. Mai 2027",
+    "location": "Summer Festival @ Iga Park",
+    "genre": [
+      "Hard Techno"
+    ],
+    "url": "https://arena-rave.de/event/summer-festival-iga-park/",
+    "soldOut": false,
+    "description": "Angemietete Halle, großes Line-up — Arena Rave macht Station in Summer Festival @ Iga Park."
   },
   {
     "name": "ZURÜCK ZU DEN WURZELN FESTIVAL 2027",
