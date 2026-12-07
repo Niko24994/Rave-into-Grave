@@ -4729,6 +4729,37 @@ const festivals = [
     "description": "Hexon im Lokschuppen Bielefeld — Main Stage, Tranceland und Hard-Techno-Floor ab 22:30 Uhr, 18+. Mit Schrotthagen, Somewhen und Alaaddin.",
     "lat": 52.0365537,
     "lng": 8.5514521
+  },
+  {
+    "name": "HARDSHIFT FESTIVAL 2027",
+    "date": "2027-12-03",
+    "dateDisplay": "3. Dezember 2027",
+    "location": "Zenith Halle, München",
+    "genre": [
+      "Hardcore",
+      "Hard Techno"
+    ],
+    "url": "https://www.hardshift.de/",
+    "soldOut": false,
+    "description": "Hardcore und Hard Techno in der Zenith Halle München — Bayerns härteste Nacht des Jahres.",
+    "lat": 48.1946864,
+    "lng": 11.6078535
+  },
+  {
+    "name": "TOXICATOR 2027",
+    "date": "2027-12-04",
+    "dateDisplay": "4. Dezember 2027",
+    "location": "Maimarkthalle, Mannheim",
+    "genre": [
+      "Hardcore",
+      "Hard Techno",
+      "Hardstyle"
+    ],
+    "url": "https://www.toxicator.de",
+    "soldOut": false,
+    "description": "Hardcore, Hardstyle und Hard Techno auf drei Floors in der Maimarkthalle — das härteste Ende des Jahres 2027.",
+    "lat": 49.4683637,
+    "lng": 8.5239462
   }
 ];
 
