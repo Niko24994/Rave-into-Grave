@@ -3243,6 +3243,18 @@ const festivals = [
     "anfahrt": "Navi-Adresse laut VIP-Infos des Veranstalters: Alexander-von-Humboldt-Straße, 66578 Landsweiler-Reden (Erlebnisort Reden, „Auf der Alm“). Für Besucher gibt es in der Regel Parkplätze und einen Shuttle von dort zum Festivalgelände; die Zufahrt und die Shuttle-Zeiten für 2027 sind noch nicht veröffentlicht, bitte auf alm-events.de prüfen. Der saisonale Alm-Shuttle des Erlebnisorts läuft nur sonn- und feiertags und gilt nicht für das Festival."
   },
   {
+    "name": "ARENA RAVE BEACHCLUB NETHEN 2027",
+    "date": "2027-05-16",
+    "dateDisplay": "16. Mai 2027",
+    "location": "Beachclub Nethen",
+    "genre": [
+      "Hard Techno"
+    ],
+    "url": "https://arena-rave.de/event/beachclub-nethen/",
+    "soldOut": false,
+    "description": "Angemietete Halle, großes Line-up — Arena Rave macht Station in Beachclub Nethen."
+  },
+  {
     "name": "TECHNO FREITAG – ARENA EDITION 2027",
     "date": "2027-05-21",
     "dateDisplay": "21. Mai 2027",
