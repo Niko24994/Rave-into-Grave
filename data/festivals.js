@@ -3683,6 +3683,22 @@ const festivals = [
     "anfahrt": "Adresse: Freizeitanlage Dreisbach, Schulstraße 3 / In den Gärten, 56472 Dreisbach (Westerwald, bei Bad Marienberg). Die Anreise erfolgt am besten mit dem Auto oder per Fahrgemeinschaft, da das Dorf abseits der großen Bahnstrecken liegt. Zu Parkplätzen und etwaigen Shuttles gibt es noch keine Angaben — bitte vorab bei den Veranstaltern nachsehen."
   },
   {
+    "name": "WE ARE ONE X MTW FESTIVAL 2027",
+    "date": "2027-07-03",
+    "dateDisplay": "3. Juli 2027",
+    "location": "MTW, Offenbach am Main",
+    "genre": [
+      "Techno",
+      "Hard Techno",
+      "Trance"
+    ],
+    "url": "https://www.weareonekollektiv.de/mtwfestival",
+    "soldOut": false,
+    "description": "2 Tage, 26 Stunden, 40+ Acts — We Are One bringt Techno, Hard Techno und Trance ins MTW Offenbach.",
+    "lat": 50.1116159,
+    "lng": 8.7388659
+  },
+  {
     "name": "AIRBEAT ONE 2027",
     "date": "2027-07-07",
     "dateDisplay": "7.–11. Juli 2027",
