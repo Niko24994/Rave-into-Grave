@@ -3022,6 +3022,21 @@ const festivals = [
     "anfahrt": "Adresse: Zur Winterwelt 1, 19243 Wittenburg (Alpincenter, zwischen Hamburg und Schwerin). Mit dem Auto über die A24; in den Vorjahren gab es kostenlose Parkplätze direkt vor der Halle. Mit der Bahn (z. B. von Hamburg Hbf) bis Hagenow Land, von dort fährt in der Regel ein Festival-Shuttle zum Alpincenter. Zusätzlich gab es Festival-Busse aus Hamburg, Rostock, Schwerin und Lübeck. Shuttle-Zeiten und Preise für 2027 bitte beim Veranstalter prüfen."
   },
   {
+    "name": "AUF'M RAVE - ARENA 2027",
+    "date": "2027-03-13",
+    "dateDisplay": "13. März 2027",
+    "location": "Messehalle Weser-Ems-Hallen, Oldenburg",
+    "genre": [
+      "Hard Techno",
+      "Techno"
+    ],
+    "url": "https://ticket2go.de/tickets-kaufen/aufm-rave-arena-oldenburg-11-12-2026-5862",
+    "soldOut": false,
+    "description": "Hard-Techno-Overnight-Rave in der Messehalle der Weser-Ems-Hallen — 14 Stunden, bis zu 8.000 Raver, mit Angerfist, Holy Priest und Luke Madness.",
+    "lat": 53.1389753,
+    "lng": 8.2146017
+  },
+  {
     "name": "ARENA RAVE HAMBURG 2027",
     "date": "2027-03-19",
     "dateDisplay": "19. März 2027",
