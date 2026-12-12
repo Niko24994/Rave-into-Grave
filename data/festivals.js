@@ -3152,6 +3152,22 @@ const festivals = [
     "anfahrt": "Adresse: Marstall Putbus, Park 6, 18581 Putbus (Rügen). Direkt am Eingang zum Marstall liegt ein meist ausreichend großer Parkplatz am Wreechener Weg; alternativ könnt ihr auch am Markt oder am Circus parken. Kostenpflichtige Parkplätze sind zudem in unmittelbarer Umgebung des Marstalls vorhanden."
   },
   {
+    "name": "OPEN BEATZ 2027",
+    "date": "2027-04-15",
+    "dateDisplay": "15. April 2027",
+    "location": "bei Herzogenaurach, Nürnberg",
+    "genre": [
+      "Techno",
+      "Hard Techno",
+      "EDM"
+    ],
+    "url": "https://www.openbeatz.de",
+    "soldOut": false,
+    "description": "Bayerisches Open-Air bei Nürnberg — hartes Line-up, mehrtägiges Camping, keine Kompromisse.",
+    "lat": 49.453872,
+    "lng": 11.077298
+  },
+  {
     "name": "TRANCE WORLD FESTIVAL 2027",
     "date": "2027-04-17",
     "endDate": "2027-04-18",
@@ -4578,6 +4594,20 @@ const festivals = [
     "lng": 6.8439143,
     "about": "Die Völklinger Hütte ist das einzige vollständig erhaltene Hüttenwerk aus der Blütezeit der Industrialisierung und wurde 1994 als erstes Industriedenkmal weltweit UNESCO-Weltkulturerbe. Für FERRA öffnet dieses Weltkulturerbe Räume, die sonst verschlossen bleiben — auf fünf Bühnen treffen 67 DJs aus Hard Techno, Bounce und Trance auf monumentale Industriekultur, minimalistischen Sound und Laserinstallationen. Veranstaltet wird das Festival von Permanent Entertainment in Kooperation mit dem Hive Festival.",
     "anfahrt": "Mit dem Auto über die A620 (Ausfahrt Völklingen) oder die A8 (Ausfahrt Saarbrücken-Klarenthal). Mit der Bahn geht es bis Saarbrücken Hauptbahnhof, von dort mit der S1 nach Völklingen — von der Haltestelle sind es nur rund 5 Minuten Fußweg zum Hütteneingang."
+  },
+  {
+    "name": "ELECTRIC HORIZON FESTIVAL 2027",
+    "date": "2027-08-21",
+    "dateDisplay": "21. August 2027",
+    "location": "Weldegarten, Plankstadt",
+    "genre": [
+      "Hard Techno"
+    ],
+    "url": "https://www.electric-horizon.com/festival",
+    "soldOut": false,
+    "description": "Hard Techno Open Air im Weldegarten Plankstadt — für alle die wissen was wirklich hart ist.",
+    "lat": 49.4011747,
+    "lng": 8.578611
   },
   {
     "name": "INDIAN SPIRIT 2027",
