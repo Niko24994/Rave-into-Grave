@@ -196,6 +196,21 @@ const NO_WEBSITE_YET = new Set([
 // Quelle fuer ein echtes Datum ergeben haben. Exakter nameKey()+date-Schluessel,
 // damit ein spaeteres, echtes Datum (anderer Tag) nicht ebenfalls blockiert wird.
 const KNOWN_FALSE_POSITIVES = new Set([
+  // Auto-Funde Nov/Dez 2026: Rollover-Fehltermine (z.B. Deichbrand im Dezember), Auf'm Rave bewusst nicht gelistet
+  'deichbrand20262026-11-30',
+  'openbeatz20262026-12-03',
+  'openbeatz20272027-04-15',
+  'aufmravearena20262026-12-11',
+  'aufmravearena20272027-03-13',
+  'arenaravesummerfestivalig2026-12-04',
+  'nibiriifestival20272027-01-15',
+  'technomeetspsyindoorfesti2027-01-16',
+  'klangtherapiefestival20272027-01-24',
+  'klangtherapiefestival20272027-03-30',
+  'hexonfestival20272027-03-19',
+  'hexonfestival20272027-11-17',
+  'ranchrave20272027-07-29',
+  'arenaravebeachclubnethen22027-05-16',
   // Elysium Munich: nur 12.09.2026 bestaetigt, 2027 noch "TBA" (Stand 24.11.2026)
   'elysiumfestivalgermany2022027-02-01',
   'elysiumfestivalgermany2022027-04-10',
