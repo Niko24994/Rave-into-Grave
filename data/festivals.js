@@ -3069,6 +3069,23 @@ const festivals = [
     "anfahrt": "Adresse: Mörfelder Landstraße 362, 60528 Frankfurt am Main (Stadionbad, direkt neben dem Deutsche Bank Park). Mit der Straßenbahnlinie 21 bis „Stadion\", mit dem Bus 61 bis „Stadion/Schwimmbad\" oder mit der S-Bahn (S7, S8, S9) bis „Frankfurt Stadion\". Zu Parkmöglichkeiten gibt es noch keine Angaben — am besten vorab auf der Seite des Veranstalters prüfen."
   },
   {
+    "name": "POLLERWIESEN OPENING 2027",
+    "date": "2027-05-01",
+    "dateDisplay": "1. Mai 2027",
+    "location": "Jugendpark, Köln",
+    "genre": [
+      "Techno",
+      "Electronic"
+    ],
+    "url": "https://www.pollerwiesen.org/",
+    "soldOut": false,
+    "description": "Der Saisonauftakt der PollerWiesen am 1. Mai im Kölner Jugendpark — mit Opening Night im Bootshaus.",
+    "lat": 50.9560142,
+    "lng": 6.9838883,
+    "about": "Die PollerWiesen sind eine der bekanntesten Open-Air-Reihen Kölns für Techno und elektronische Musik. Mit dem PollerWiesen Opening am Samstag, 1. Mai 2027, startet die neue Saison im Kölner Jugendpark (zuletzt 12 bis 22 Uhr, ab 16 Jahren). Wer danach weiterfeiern möchte, kann zur PollerWiesen Opening Night ins Bootshaus gehen (zuletzt 22 bis 7 Uhr, ab 18 Jahren, eigener Eintritt beachten). Das Line-up wird üblicherweise kurz vor der Veranstaltung bekannt gegeben; Tickets sind bereits im Verkauf, optional mit Ticketversicherung. Das Hauptfestival in Dortmund fällt 2027 wegen Änderungen am Revierpark Wischlingen aus — umso mehr lohnt sich der Start in Köln.",
+    "anfahrt": "Adresse: Kölner Jugendpark an der Zoobrücke (rechtsrheinisch, Köln). Mit den Buslinien 150, 260 oder SB25 bis „Thermalbad“, von dort ca. 5 Minuten zu Fuß. Alternativ mit der Linie 18 bis „Zoo/Flora“ und über die Zoobrücke ca. 20 Minuten (1,7 km) zu Fuß zum Eingang. Das Bootshaus für die Opening Night liegt im Auenweg 173, 51063 Köln. Die Angaben stammen aus 2026 — bitte vor dem Termin auf pollerwiesen.org prüfen."
+  },
+  {
     "name": "RAVE AND SUN FESTIVAL 2027",
     "date": "2027-05-15",
     "dateDisplay": "15. Mai 2027",
@@ -4264,6 +4281,25 @@ const festivals = [
     "anfahrt": "Adresse: Bahnhofstraße, 39624 Brunau (Kalbe/Milde, Altmark). Die Anreise ist mit dem Auto oder über die Bahnverbindung nach Brunau-Packebusch möglich; ob ein Shuttle vom Bahnhof angeboten wird, ist nicht bestätigt. Camping ist auf dem Gelände vorhanden. Aktuelle Infos zu Parken und Anreise bitte auf brupabu.de bzw. den Social-Media-Kanälen prüfen."
   },
   {
+    "name": "BUCHT DER TRÄUMER 2027",
+    "date": "2027-08-12",
+    "endDate": "2027-08-16",
+    "dateDisplay": "12.–16. August 2027",
+    "location": "Helenesee, Frankfurt (Oder)",
+    "genre": [
+      "Techno",
+      "Tech House",
+      "Psytrance"
+    ],
+    "url": "https://bucht-der-traeumer.de/en/",
+    "soldOut": false,
+    "description": "Fünf Tage am Westufer des Helenesees bei Frankfurt (Oder) — Camping-Festival mit mehreren Bühnen, ab 21 Jahren.",
+    "lat": 52.3364,
+    "lng": 14.5089,
+    "about": "Seit der ersten Ausgabe 2017 verwandelt sich der Helenesee bei Frankfurt (Oder) für ein paar Tage in eine temporäre Utopie. Camping direkt am Seeufer ist zentraler Bestandteil des Konzepts — rund 13.000 Besucher wohnen mitten im Festivalgeschehen, statt nur zwischendurch vorbeizuschauen. Die Ausgabe 2027 läuft von Donnerstag, 12. August (Anreise ab 12 Uhr), bis Montag, 16. August; spätestens am Dienstag bis 12 Uhr muss abgereist werden. Der Eintritt ist ab 21 Jahren, Zelten ist im Ticket enthalten. Wegen Waldbrandgefahr sind Campingkocher, offenes Feuer und Grillen verboten. Das Line-up wird traditionell nicht vorab angekündigt.",
+    "anfahrt": "Adresse: Am Helenesee 2, 15236 Frankfurt (Oder). Der Veranstalter bittet um Anreise mit Bahn, Bus oder Fahrrad. Mit der Bahn ab Berlin Ostkreuz mit dem RE7 bis Königs Wusterhausen und weiter mit der RB36 bis Helenesee (ca. 1,5 Stunden) — Streckenverfügbarkeit vorab prüfen; zusätzlich fährt der Festivalbus „Bassliner“ aus vielen Städten. Mit dem Auto über die A10/A12, Ausfahrt Frankfurt (Oder)-Mitte, dann B112 Richtung Eisenhüttenstadt und der Festivalbeschilderung folgen. Parkplätze sind begrenzt: Park- und Caravan-Tickets müssen vorab online gekauft werden (zuletzt 28 Euro fürs Parken plus Gebühr), vor Ort gibt es keine; mit dem Parkticket darf nicht im Auto übernachtet werden."
+  },
+  {
     "name": "SAN HEJMO FESTIVAL 2027",
     "date": "2027-08-13",
     "endDate": "2027-08-14",
@@ -4481,6 +4517,25 @@ const festivals = [
     "lng": 11.188891,
     "about": "Das HippieTrance Festival verbindet Goa und Psytrance mit Healing-Angeboten und einem Hippiemarkt — vier Tage in der Natur auf dem Willy-Brandt-Zeltlagerplatz in Reinwarzhofen bei Thalmässing, südlich von Nürnberg. Mit nur rund 800 Tickets bleibt es bewusst klein und familiär. 2027 läuft es von Donnerstag, 26., bis Sonntag, 29. August; Camping gehört dazu, Autos dürfen allerdings nicht auf den Zeltplatz.",
     "anfahrt": "Adresse: Willy-Brandt-Zeltlagerplatz, Reinwarzhofen 17, 91177 Thalmässing. Auf den Zeltplatz selbst darf man nicht mit dem Auto fahren; für das Auto wird ein PKW-Stellplatz gebucht (Zusatzkosten). Mit der Bahn ab Nürnberg Hbf mit der S2 nach Roth, dann mit der Regionalbahn nach Hilpoltstein; von dort werktags Bus 611 nach Thalmässing, am Wochenende (Mai–November) der „Gredl-Express“ 636, an Sonn- und Feiertagen zusätzlich das Anrufsammeltaxi A615 bis Reinwarzhofen (mindestens 90 Minuten vorher buchen). Einen eigenen Festival-Shuttle gibt es laut FAQ nicht; für die letzten Kilometer gibt es eine Telegram-Mitfahrgruppe."
+  },
+  {
+    "name": "HELL FESTIVAL 2027",
+    "date": "2027-08-26",
+    "endDate": "2027-08-29",
+    "dateDisplay": "26.–29. August 2027",
+    "location": "Stausee Kelbra, Sachsen-Anhalt",
+    "genre": [
+      "Hardcore",
+      "Hard Techno",
+      "Schranz"
+    ],
+    "url": "https://hell-festival.de/",
+    "soldOut": false,
+    "description": "Vier Tage, sechs Stages am Stausee Kelbra — Tekk, Techno, Hardstyle, Hardcore und Drum & Bass mit Camping am See. Motto: „The Awakening“.",
+    "lat": 51.4363848,
+    "lng": 10.9954779,
+    "about": "Hell Festival begann 2016 als kleines Event in Mansfeld-Südharz und ist innerhalb weniger Jahre zu einer festen Größe der europäischen Hardstyle- und Hardcore-Szene geworden. Nach einem Rechtsstreit um den ursprünglichen Standort am Mondsee Hohenmölsen zog das Festival an den Stausee Kelbra am Rand des Kyffhäusergebirges — ein Naturschutzgebiet mit Strand, Wiesen und Wald statt Industriebrache. Fast 200 Artists spielen über vier Tage auf sechs Floors, von klassischem Hardstyle über Rawstyle und Hardcore bis Frenchcore und Uptempo. Die Ausgabe 2027 trägt das Motto „The Awakening“ und läuft vom 26. bis 29. August mit vier Festivaltagen auf sechs Stages — von Tekk und Techno über Uptempo und Raw bis Drum & Bass. Der Eintritt ist ab 16 Jahren, Camping direkt am See ist mit zusätzlichem Campingticket möglich. Das Line-up für 2027 ist noch nicht veröffentlicht; Tickets gibt es über die offizielle Seite (zuletzt ab ca. 110 Euro).",
+    "anfahrt": "Adresse: Stausee Kelbra, Lange Straße 150, 06537 Kelbra. Mit dem Auto über die A38, Ausfahrt Berga/Kelbra; Stellflächen für Autos und Camper gab es zuletzt direkt am Gelände. Mit der Bahn bis Berga-Kelbra (RE8/RE9), von dort fuhr 2026 ein Festival-Shuttle zum Stausee. Zusätzlich gibt es Bustouren, z. B. über Hardtours. Shuttle, Parken und Camping für 2027 bitte vorab auf hell-festival.de prüfen."
   },
   {
     "name": "NIBIRII FESTIVAL 2027",
