@@ -4097,6 +4097,22 @@ const festivals = [
     "anfahrt": "Ab der Autobahnausfahrt der Beschilderung vor Ort folgen, nicht dem Navi — Tagesgäste folgen den ausgeschilderten Tagesparkplätzen, Camper der Beschilderung zu SilentCamp bzw. Camper-Bereichen. Kostenlose Shuttlebusse verkehren freitags und samstags von 9 bis 18 Uhr zwischen dem Gelände und der Innenstadt (Haltestellen EDEKA/Bahnhofstraße, Südstraße, Hallenbad, Marktplatz) — mit gültigem Ticket kostenlos nutzbar. Vom Hauptbahnhof Koblenz bringt ein Non-Stop-Shuttle euch in rund 45 Minuten direkt zum Gelände."
   },
   {
+    "name": "RANCH RAVE 2027",
+    "date": "2027-07-29",
+    "dateDisplay": "29. Juli 2027",
+    "location": "Binsfeld, Arnstein (bei Würzburg)",
+    "genre": [
+      "Techno",
+      "House",
+      "Hardstyle"
+    ],
+    "url": "https://ranchrave.de",
+    "soldOut": false,
+    "description": "Open-Air mitten im Grünen bei Würzburg — House, Techno und Hardstyle, organisiert vom Johannisverein Binsfeld e.V.",
+    "lat": 49.9942425,
+    "lng": 9.9456805
+  },
+  {
     "name": "JUICY BEATS 2027",
     "date": "2027-07-30",
     "endDate": "2027-07-31",
