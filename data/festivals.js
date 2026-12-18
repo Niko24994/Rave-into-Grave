@@ -4063,6 +4063,24 @@ const festivals = [
     "anfahrt": "Adresse: Graf-Lehndorff-Straße 36, 81929 München (Galopprennbahn Riem). Die Veranstalter empfehlen dringend die Anreise mit öffentlichen Verkehrsmitteln: mit der S-Bahn S2 Richtung Erding bis „Riem“, von dort ca. 10 Minuten zu Fuß. Vor Ort gibt es keine Parkmöglichkeiten."
   },
   {
+    "name": "52° NORTH FESTIVAL 2027",
+    "date": "2027-07-31",
+    "dateDisplay": "31. Juli 2027",
+    "location": "Kanzlers Weide, Minden",
+    "genre": [
+      "Techno",
+      "House",
+      "Electronic"
+    ],
+    "url": "https://www.52-festival.de/",
+    "soldOut": false,
+    "description": "Neues elektronisches Open Air auf der Kanzlers Weide in Minden mit Techno, House und Dance.",
+    "lat": 52.28572,
+    "lng": 8.92488,
+    "about": "Mit dem 52° NORTH Festival bekommt Minden 2027 ein neues Open Air für elektronische Musik: Am Samstag, 31. Juli 2027, wird die Kanzlers Weide an der Weser von 15 Uhr bis 1 Uhr nachts zum Festivalgelände. Auf der Mainstage laufen Techno, House und Dance. Hinter dem Event steht Affen Events aus Bückeburg, es löst laut Lokalpresse das bisherige 90er-Open-Air an gleicher Stelle ab. Die ersten Acts sollen am 24. Dezember 2026 bekannt gegeben werden. Angaben zu Ticketpreisen und Altersgrenze liegen noch nicht vor — den aktuellen Stand findest du auf der Seite des Veranstalters.",
+    "anfahrt": "Adresse: Kanzlers Weide 1, 32423 Minden. Mit der Bahn bis Minden (Westf), von dort je nach Weg etwa 10 bis 20 Minuten zu Fuß. Mit dem Auto über die A2 und die B65 nach Minden. Eigene Park- und Anreiseinfos hat der Veranstalter noch nicht veröffentlicht; da die Kanzlers Weide sonst auch als Parkplatz dient, plane am besten mit Parkmöglichkeiten im Umfeld oder reise mit der Bahn an."
+  },
+  {
     "name": "KLANGTHERAPIE FESTIVAL 2027",
     "date": "2027-08-05",
     "endDate": "2027-08-09",
