@@ -2590,36 +2590,6 @@ const festivals = [
     "lng": 7.643256
   },
   {
-    "name": "DEICHBRAND 2026",
-    "date": "2026-11-30",
-    "dateDisplay": "30. November 2026",
-    "location": "Seeflughafen Cuxhaven/Nordholz",
-    "genre": [
-      "Techno",
-      "Electronic",
-      "Rock"
-    ],
-    "url": "https://www.deichbrand.de",
-    "soldOut": false,
-    "description": "Festival am Nordsee-Deich in Cuxhaven — Techno, Rock und Meer in einem einzigartigen Setting."
-  },
-  {
-    "name": "OPEN BEATZ 2026",
-    "date": "2026-12-03",
-    "dateDisplay": "3. Dezember 2026",
-    "location": "bei Herzogenaurach, Nürnberg",
-    "genre": [
-      "Techno",
-      "Hard Techno",
-      "EDM"
-    ],
-    "url": "https://www.openbeatz.de",
-    "soldOut": false,
-    "description": "Bayerisches Open-Air bei Nürnberg — hartes Line-up, mehrtägiges Camping, keine Kompromisse.",
-    "lat": 49.453872,
-    "lng": 11.077298
-  },
-  {
     "name": "HARDSHIFT FESTIVAL 2026",
     "date": "2026-12-04",
     "dateDisplay": "4. Dezember 2026",
@@ -2651,18 +2621,6 @@ const festivals = [
     "lng": 12.0779788,
     "about": "Arena Rave bringt kompromisslosen Hard Techno in wechselnde Messehallen quer durch Deutschland — nach erfolgreichen Editionen in Schwerin und Rostock 2025 kehrt das Format regelmäßig zurück. Ab 19 Uhr verwandelt sich die jeweilige Halle in eine hochmoderne Sound-Arena mit High-End-Anlage und präzise abgestimmter Laser- und Lichtshow, die neue Maßstäbe für die akustische und visuelle Bespielung solcher Hallen setzen soll.",
     "anfahrt": "Adresse: Zur Hansemesse 1-2, 18106 Rostock. Aus Richtung Berlin über die A19, B105 und den Warnowtunnel (mautpflichtig), erste Ausfahrt Hansemesse, dann dem Parkleitsystem folgen; aus Richtung Hamburg über die A20 und den Westzubringer (B103). Mit der S-Bahn Richtung Warnemünde bis Bahnhof Lütten Klein (ca. 5 Minuten Fußweg). Rund 1.332 kostenpflichtige Parkplätze stehen zur Verfügung."
-  },
-  {
-    "name": "ARENA RAVE SUMMER FESTIVAL @ IGA PARK 2026",
-    "date": "2026-12-04",
-    "dateDisplay": "4. Dezember 2026",
-    "location": "Summer Festival @ Iga Park",
-    "genre": [
-      "Hard Techno"
-    ],
-    "url": "https://arena-rave.de/event/summer-festival-iga-park/",
-    "soldOut": false,
-    "description": "Angemietete Halle, großes Line-up — Arena Rave macht Station in Summer Festival @ Iga Park."
   },
   {
     "name": "TOXICATOR 2026",
@@ -2716,23 +2674,6 @@ const festivals = [
     "lat": 54.1393903,
     "lng": 12.0779788,
     "anfahrt": "Adresse: Zur Hansemesse 1-2, 18106 Rostock. Aus Richtung Berlin über die A19, B105 und den Warnowtunnel (mautpflichtig), erste Ausfahrt Hansemesse, dann dem Parkleitsystem folgen; aus Richtung Hamburg über die A20 und den Westzubringer (B103). Mit der S-Bahn Richtung Warnemünde bis Bahnhof Lütten Klein (ca. 5 Minuten Fußweg). Rund 1.332 kostenpflichtige Parkplätze stehen zur Verfügung."
-  },
-  {
-    "name": "AUF'M RAVE - ARENA 2026",
-    "date": "2026-12-11",
-    "dateDisplay": "11. Dezember 2026",
-    "location": "Messehalle Weser-Ems-Hallen, Oldenburg",
-    "genre": [
-      "Hard Techno",
-      "Techno"
-    ],
-    "url": "https://ticket2go.de/tickets-kaufen/aufm-rave-arena-oldenburg-11-12-2026-5862",
-    "soldOut": false,
-    "description": "Hard-Techno-Overnight-Rave in der Messehalle der Weser-Ems-Hallen — 14 Stunden, bis zu 8.000 Raver, mit Angerfist, Holy Priest und Luke Madness.",
-    "lat": 53.1503,
-    "lng": 8.2113,
-    "about": "AUF'M RAVE - ARENA ist der große Hard-Techno-Overnight-Rave in der Messehalle der Weser-Ems-Hallen in Oldenburg und findet am Freitag, 11. Dezember 2026, statt. Einlass ist ab 18:00 Uhr, gefeiert wird durch die Nacht bis Samstag um 08:00 Uhr — also rund 14 Stunden am Stück, ab 18 Jahren. Nach der ersten Arena-Ausgabe im März wurde die Kapazität auf bis zu 8.000 Besucher erhöht; die Veranstalter versprechen eine große begehbare Stage, eine neue Lichtshow und neue Technik. Laut den Event-Listings stehen unter anderem Angerfist, Holy Priest, Luke Madness und Paracek auf dem Line-up, dazu Acts wie Ally Bliska, A.N.I., Color Kid, IGDA, Kistenbrügger, LASZR, LEVT, Lucid, Lukstarr, Paul Wolf, Toxic Machinery und USH. Neben der Hauptbühne sollen weitere Räume Variationen wie Acid und dunkleren, hypnotischeren Techno bieten. Tickets gibt es ab 68,50 Euro über Ticket2go — auf einzelnen Seiten wird das Event bereits als ausverkauft geführt, die Verfügbarkeit also vorab dort prüfen.",
-    "anfahrt": "Adresse: Weser-Ems-Hallen, Europaplatz 12, 26123 Oldenburg. Mit der Bahn bis Oldenburg Hauptbahnhof; vom zentralen Busbahnhof (ZOB, Nordausgang) sind es nur wenige Minuten zu Fuß, alternativ fahren die Buslinien 323 und 318 bis zur Haltestelle „Weser-Ems-Hallen“. Mit dem Auto über die A 28 oder A 29 nach Oldenburg und der Beschilderung „Weser-Ems-Hallen“ folgen; der Parkplatz ist über die Messestraße (Nord) oder die Maastrichter Straße 3 (Süd) erreichbar und kostet pauschal 4 Euro pro 24 Stunden (Kennzeichenerkennung an der Schranke). Ist der Parkplatz voll, weicht man auf die Parkhäuser der Stadt aus; außerdem gibt es Park & Ride mit Shuttle-Bussen der VWG. Fahrräder können auf den Vorplätzen abgestellt werden. Hinweis: Die Rückfahrt endet nach 08:00 Uhr — Zugverbindungen am Samstagmorgen vorab prüfen."
   },
   {
     "name": "44 LABEL X STUTYARD 2026",
@@ -2851,53 +2792,6 @@ const festivals = [
     "lng": 14.6682487,
     "about": "Das Waldapotheker Church-Festival verwandelt das Kulturzentrum Johanniskirche in Löbau (Oberlausitz) für zwei Nächte in einen Club: Die Johanniskirche ist ein ehemaliges Gotteshaus, das heute als Kulturzentrum genutzt wird. Am Freitag, 15. Januar 2027, steht die Techno Night mit Felix Kröcher, Human Like Machines, TSBIN, ZP und Fastmix auf dem Programm; am Samstag, 16. Januar, folgt die Drum and Bass Night mit A-Cray, The Duplicates, DJ 3nLight, B on Rave b2b Zero Focus, Under Pressure b2b Electricbounce und Dropz. Beginn ist an beiden Tagen um 21:30 Uhr. Ein eigener Festival-Webauftritt war bei der Recherche nicht zu finden, die Angaben stammen aus dem Veranstaltungskalender der Stadt Löbau und dem Messepark-Löbau-Kalender.",
     "anfahrt": "Adresse: Kulturzentrum Johanniskirche, Johannisplatz 6/8, 02708 Löbau. Löbau ist laut Veranstalter gut mit Bus und Bahn im Nahverkehr erreichbar; die Kirche liegt in der Innenstadt. Mit dem Auto aus Richtung Bautzen über die B6 nach Löbau, dann über Weißenberger Straße/Poststraße zum Promenadenring und zum Nikolaiplatz — von dort sind es ca. 100 Meter. Der öffentliche Parkplatz am Nikolaiplatz ist kostenfrei (werktags ab 18 Uhr, samstags ab 14 Uhr, sonntags ganztägig); ein Behindertenparkplatz liegt direkt vor dem Gebäude am Johannisplatz."
-  },
-  {
-    "name": "NIBIRII FESTIVAL 2027",
-    "date": "2027-01-15",
-    "dateDisplay": "15. Januar 2027",
-    "location": "Düren, NRW",
-    "genre": [
-      "Techno",
-      "Hard Techno",
-      "Electronic"
-    ],
-    "url": "https://nibirii.com",
-    "soldOut": false,
-    "description": "NIBIRII in Düren — drei Tage Techno und Hard Techno für die NRW-Underground-Szene.",
-    "lat": 50.8031684,
-    "lng": 6.4820806
-  },
-  {
-    "name": "TECHNO MEETS PSY INDOOR FESTIVAL 2027",
-    "date": "2027-01-16",
-    "dateDisplay": "16. Januar 2027",
-    "location": "Marstall Putbus, Rügen",
-    "genre": [
-      "Techno",
-      "Psytrance"
-    ],
-    "url": "https://eventfrog.de/de/p/festivals/electronic/techno-meets-psy-indoor-festival-7325127418229856966.html",
-    "soldOut": false,
-    "description": "Dunkler Techno trifft psychedelische Trance — Indoor-Rave im Marstall Putbus auf Rügen.",
-    "lat": 54.3494378,
-    "lng": 13.4718006
-  },
-  {
-    "name": "KLANGTHERAPIE FESTIVAL 2027",
-    "date": "2027-01-24",
-    "dateDisplay": "24. Januar 2027",
-    "location": "Scherleithen, Plankenfels (Fränkische Schweiz)",
-    "genre": [
-      "Techno",
-      "Trance",
-      "Psytrance"
-    ],
-    "url": "https://www.klangtherapie-festival.de/",
-    "soldOut": false,
-    "description": "Seit über 20 Jahren in der Fränkischen Schweiz — 5 Floors, 100+ DJs/Live-Acts, Techno und Tech-House trifft Trance, Psytrance und Drum-and-Bass. Motto: Techno, Liebe, Anarchie.",
-    "lat": 49.8939869,
-    "lng": 11.3445052
   },
   {
     "name": "HEXON FESTIVAL 2027",
@@ -3022,21 +2916,6 @@ const festivals = [
     "anfahrt": "Adresse: Zur Winterwelt 1, 19243 Wittenburg (Alpincenter, zwischen Hamburg und Schwerin). Mit dem Auto über die A24; in den Vorjahren gab es kostenlose Parkplätze direkt vor der Halle. Mit der Bahn (z. B. von Hamburg Hbf) bis Hagenow Land, von dort fährt in der Regel ein Festival-Shuttle zum Alpincenter. Zusätzlich gab es Festival-Busse aus Hamburg, Rostock, Schwerin und Lübeck. Shuttle-Zeiten und Preise für 2027 bitte beim Veranstalter prüfen."
   },
   {
-    "name": "AUF'M RAVE - ARENA 2027",
-    "date": "2027-03-13",
-    "dateDisplay": "13. März 2027",
-    "location": "Messehalle Weser-Ems-Hallen, Oldenburg",
-    "genre": [
-      "Hard Techno",
-      "Techno"
-    ],
-    "url": "https://ticket2go.de/tickets-kaufen/aufm-rave-arena-oldenburg-11-12-2026-5862",
-    "soldOut": false,
-    "description": "Hard-Techno-Overnight-Rave in der Messehalle der Weser-Ems-Hallen — 14 Stunden, bis zu 8.000 Raver, mit Angerfist, Holy Priest und Luke Madness.",
-    "lat": 53.1389753,
-    "lng": 8.2146017
-  },
-  {
     "name": "ARENA RAVE HAMBURG 2027",
     "date": "2027-03-19",
     "dateDisplay": "19. März 2027",
@@ -3051,22 +2930,6 @@ const festivals = [
     "lng": 9.8991078,
     "about": "Arena Rave bringt kompromisslosen Hard Techno in große Hallen quer durch Deutschland — am 19. März 2027 erstmals in die Hamburger Barclays Arena, die zum „gigantischen Techno-Tempel\" wird. Von 19 bis 5 Uhr verwandelt sich die Arena in eine hochmoderne Sound-Arena mit High-End-Anlage sowie Laser- und Lichtshow. Es gibt drei Ticketkategorien: PULSE (Innenraum, mitten im Geschehen), VIBE (Unterrang mit erhöhter Perspektive) und HORIZON (Oberrang mit Panoramablick). Das Line-up wird noch bekanntgegeben.",
     "anfahrt": "Adresse: Hellgrundweg 44, 22525 Hamburg (Barclays Arena). Mit dem Auto über A7 oder A23 der Beschilderung folgen — kostenpflichtige Parkplätze (ca. 10 Euro) gibt es in der Nähe. Mit der S-Bahn (S3 oder S5) ab Hauptbahnhof bis „Stellingen-Arenen\", Shuttlebusse verbinden die Station mit der Arena; das HVV-Ticket ist im Eventticket enthalten."
-  },
-  {
-    "name": "HEXON FESTIVAL 2027",
-    "date": "2027-03-19",
-    "dateDisplay": "19. März 2027",
-    "location": "Lokschuppen Bielefeld",
-    "genre": [
-      "Techno",
-      "Trance",
-      "Hard Techno"
-    ],
-    "url": "https://www.lokschuppen-bielefeld.de/event/hexon-festival-2027/",
-    "soldOut": false,
-    "description": "Hexon im Lokschuppen Bielefeld — Main Stage, Tranceland und Hard-Techno-Floor ab 22:30 Uhr, 18+. Mit Schrotthagen, Somewhen und Alaaddin.",
-    "lat": 52.0365537,
-    "lng": 8.5514521
   },
   {
     "name": "TMF TRIER MUSIC FESTIVAL 2027",
@@ -3103,22 +2966,6 @@ const festivals = [
     "anfahrt": "Adresse: Mülheimer Straße 4, 46049 Oberhausen (Schallwerk, Teil des Turbinenhallen-Areals). Ab Oberhausen Hauptbahnhof verkehren Busse Richtung „Im Lipperfeld\"/„Feuerwache\" in die Neue Mitte, von dort ist das Areal in wenigen Gehminuten erreichbar. Parkmöglichkeiten sind direkt am Turbinenhallen-Gelände vorhanden."
   },
   {
-    "name": "KLANGTHERAPIE FESTIVAL 2027",
-    "date": "2027-03-30",
-    "dateDisplay": "30. März 2027",
-    "location": "Scherleithen, Plankenfels (Fränkische Schweiz)",
-    "genre": [
-      "Techno",
-      "Trance",
-      "Psytrance"
-    ],
-    "url": "https://www.klangtherapie-festival.de/",
-    "soldOut": false,
-    "description": "Seit über 20 Jahren in der Fränkischen Schweiz — 5 Floors, 100+ DJs/Live-Acts, Techno und Tech-House trifft Trance, Psytrance und Drum-and-Bass. Motto: Techno, Liebe, Anarchie.",
-    "lat": 49.8939869,
-    "lng": 11.3445052
-  },
-  {
     "name": "TIME WARP 2027",
     "date": "2027-04-03",
     "dateDisplay": "3. April 2027",
@@ -3150,22 +2997,6 @@ const festivals = [
     "lat": 54.3494378,
     "lng": 13.4718006,
     "anfahrt": "Adresse: Marstall Putbus, Park 6, 18581 Putbus (Rügen). Direkt am Eingang zum Marstall liegt ein meist ausreichend großer Parkplatz am Wreechener Weg; alternativ könnt ihr auch am Markt oder am Circus parken. Kostenpflichtige Parkplätze sind zudem in unmittelbarer Umgebung des Marstalls vorhanden."
-  },
-  {
-    "name": "OPEN BEATZ 2027",
-    "date": "2027-04-15",
-    "dateDisplay": "15. April 2027",
-    "location": "bei Herzogenaurach, Nürnberg",
-    "genre": [
-      "Techno",
-      "Hard Techno",
-      "EDM"
-    ],
-    "url": "https://www.openbeatz.de",
-    "soldOut": false,
-    "description": "Bayerisches Open-Air bei Nürnberg — hartes Line-up, mehrtägiges Camping, keine Kompromisse.",
-    "lat": 49.453872,
-    "lng": 11.077298
   },
   {
     "name": "TRANCE WORLD FESTIVAL 2027",
@@ -3274,16 +3105,19 @@ const festivals = [
     "anfahrt": "Navi-Adresse laut VIP-Infos des Veranstalters: Alexander-von-Humboldt-Straße, 66578 Landsweiler-Reden (Erlebnisort Reden, „Auf der Alm“). Für Besucher gibt es in der Regel Parkplätze und einen Shuttle von dort zum Festivalgelände; die Zufahrt und die Shuttle-Zeiten für 2027 sind noch nicht veröffentlicht, bitte auf alm-events.de prüfen. Der saisonale Alm-Shuttle des Erlebnisorts läuft nur sonn- und feiertags und gilt nicht für das Festival."
   },
   {
-    "name": "ARENA RAVE BEACHCLUB NETHEN 2027",
+    "name": "ARENA RAVE SUMMER FESTIVAL – BEACHCLUB NETHEN 2027",
     "date": "2027-05-16",
     "dateDisplay": "16. Mai 2027",
-    "location": "Beachclub Nethen",
+    "location": "Beachclub Nethen (Nethener See), Rastede",
     "genre": [
-      "Hard Techno"
+      "Hard Techno",
+      "Techno"
     ],
     "url": "https://arena-rave.de/event/beachclub-nethen/",
     "soldOut": false,
-    "description": "Angemietete Halle, großes Line-up — Arena Rave macht Station in Beachclub Nethen."
+    "description": "Angemietete Halle, großes Line-up — Arena Rave macht Station in Beachclub Nethen.",
+    "lat": 53.30065,
+    "lng": 8.1338552
   },
   {
     "name": "TECHNO FREITAG – ARENA EDITION 2027",
@@ -3354,16 +3188,19 @@ const festivals = [
     "anfahrt": "Adresse: Ottostraße 6, 76227 Karlsruhe (Auto-Böhler-Schrottplatz). Mit der Straßenbahnlinie 2 (Richtung Wolfartsweier) bis „Ostendstraße\" (ca. 10 Minuten Fußweg) oder mit Buslinie 42 (Richtung Hohenwettersbach) bis „Hauptfriedhof\" (ca. 15 Minuten Fußweg). Parkplätze in der Umgebung sind nur begrenzt vorhanden — der Veranstalter empfiehlt ausdrücklich den ÖPNV."
   },
   {
-    "name": "ARENA RAVE SUMMER FESTIVAL @ IGA PARK 2027",
+    "name": "ARENA RAVE SUMMER FESTIVAL – IGA PARK 2027",
     "date": "2027-05-29",
     "dateDisplay": "29. Mai 2027",
-    "location": "Summer Festival @ Iga Park",
+    "location": "IGA Park, Rostock",
     "genre": [
-      "Hard Techno"
+      "Hard Techno",
+      "Techno"
     ],
     "url": "https://arena-rave.de/event/summer-festival-iga-park/",
     "soldOut": false,
-    "description": "Angemietete Halle, großes Line-up — Arena Rave macht Station in Summer Festival @ Iga Park."
+    "description": "Angemietete Halle, großes Line-up — Arena Rave macht Station in Summer Festival @ Iga Park.",
+    "lat": 54.1402159,
+    "lng": 12.082007
   },
   {
     "name": "ZURÜCK ZU DEN WURZELN FESTIVAL 2027",
@@ -4097,22 +3934,6 @@ const festivals = [
     "anfahrt": "Ab der Autobahnausfahrt der Beschilderung vor Ort folgen, nicht dem Navi — Tagesgäste folgen den ausgeschilderten Tagesparkplätzen, Camper der Beschilderung zu SilentCamp bzw. Camper-Bereichen. Kostenlose Shuttlebusse verkehren freitags und samstags von 9 bis 18 Uhr zwischen dem Gelände und der Innenstadt (Haltestellen EDEKA/Bahnhofstraße, Südstraße, Hallenbad, Marktplatz) — mit gültigem Ticket kostenlos nutzbar. Vom Hauptbahnhof Koblenz bringt ein Non-Stop-Shuttle euch in rund 45 Minuten direkt zum Gelände."
   },
   {
-    "name": "RANCH RAVE 2027",
-    "date": "2027-07-29",
-    "dateDisplay": "29. Juli 2027",
-    "location": "Binsfeld, Arnstein (bei Würzburg)",
-    "genre": [
-      "Techno",
-      "House",
-      "Hardstyle"
-    ],
-    "url": "https://ranchrave.de",
-    "soldOut": false,
-    "description": "Open-Air mitten im Grünen bei Würzburg — House, Techno und Hardstyle, organisiert vom Johannisverein Binsfeld e.V.",
-    "lat": 49.9942425,
-    "lng": 9.9456805
-  },
-  {
     "name": "JUICY BEATS 2027",
     "date": "2027-07-30",
     "endDate": "2027-07-31",
@@ -4615,15 +4436,15 @@ const festivals = [
     "name": "ELECTRIC HORIZON FESTIVAL 2027",
     "date": "2027-08-21",
     "dateDisplay": "21. August 2027",
-    "location": "Weldegarten, Plankstadt",
+    "location": "Maimarktgelände, Mannheim",
     "genre": [
       "Hard Techno"
     ],
     "url": "https://www.electric-horizon.com/festival",
     "soldOut": false,
     "description": "Hard Techno Open Air im Weldegarten Plankstadt — für alle die wissen was wirklich hart ist.",
-    "lat": 49.4011747,
-    "lng": 8.578611
+    "lat": 49.4683637,
+    "lng": 8.5239462
   },
   {
     "name": "INDIAN SPIRIT 2027",
@@ -4804,35 +4625,21 @@ const festivals = [
     "anfahrt": "Adresse: Rheinlanddamm 200, 44139 Dortmund. Der Dortmunder Hauptbahnhof liegt nur wenige Gehminuten entfernt — nach Mitternacht fahren zusätzliche Verstärker-Bahnen der U45 im 30-Minuten-Takt zwischen Westfalenhallen und Hauptbahnhof. Parkplätze (A1-A8) direkt am Gelände kosten 11 Euro an der Kasse bzw. 15,50 Euro online im Voraus; weitere Parkflächen (C-F) in der Umgebung werden von DOPARK betrieben."
   },
   {
-    "name": "HEXON FESTIVAL 2027",
-    "date": "2027-11-17",
-    "dateDisplay": "17. November 2027",
-    "location": "Lokschuppen Bielefeld",
-    "genre": [
-      "Techno",
-      "Trance",
-      "Hard Techno"
-    ],
-    "url": "https://www.lokschuppen-bielefeld.de/event/hexon-festival-2027/",
-    "soldOut": false,
-    "description": "Hexon im Lokschuppen Bielefeld — Main Stage, Tranceland und Hard-Techno-Floor ab 22:30 Uhr, 18+. Mit Schrotthagen, Somewhen und Alaaddin.",
-    "lat": 52.0365537,
-    "lng": 8.5514521
-  },
-  {
     "name": "HARDSHIFT FESTIVAL 2027",
     "date": "2027-12-03",
     "dateDisplay": "3. Dezember 2027",
-    "location": "Zenith Halle, München",
+    "location": "Zenith, Kesselhaus & Kohlebunker, München",
     "genre": [
       "Hardcore",
       "Hard Techno"
     ],
     "url": "https://www.hardshift.de/",
     "soldOut": false,
-    "description": "Hardcore und Hard Techno in der Zenith Halle München — Bayerns härteste Nacht des Jahres.",
+    "description": "Hardshift feiert 2027 sein zehntes Jubiläum — vier Stages, 30+ Acts, Hardcore, Hardstyle, Raw und Hard Techno im Zenith-Komplex München. Erster bestätigter Act: Dr Peacock.",
     "lat": 48.1946864,
-    "lng": 11.6078535
+    "lng": 11.6078535,
+    "about": "Hardshift gilt als Münchens härtestes Festival — rund 15.000 Besucher feiern jährlich im Zenith die besten Hardcore-, Hardstyle- und Raw-Acts. Das 1918 als Teil einer Bahnreparaturwerkstatt eröffnete und 1994 zur Veranstaltungshalle umgebaute Zenith bildet zusammen mit dem Kesselhaus und dem Kohlebunker die Kulisse. Die Ausgabe 2027 am Freitag, 3. Dezember, steht unter dem Motto „The Legacy – A Decade of Dedication“ und feiert zehn Jahre Hardshift als Eintagesfestival mit vier Stages und über 30 Artists; Dr Peacock ist als erster Act angekündigt.",
+    "anfahrt": "Adresse: Lilienthalallee 29, 80939 München (Zenith). Der Veranstalter empfiehlt ausdrücklich die Anreise mit öffentlichen Verkehrsmitteln, da direkt vor Ort nur wenige, kostenpflichtige Parkplätze im Parkhaus der Motorworld zur Verfügung stehen."
   },
   {
     "name": "TOXICATOR 2027",
@@ -4846,9 +4653,11 @@ const festivals = [
     ],
     "url": "https://www.toxicator.de",
     "soldOut": false,
-    "description": "Hardcore, Hardstyle und Hard Techno auf drei Floors in der Maimarkthalle — das härteste Ende des Jahres 2027.",
+    "description": "Toxicator zum 17. Mal in der Maimarkthalle Mannheim — Hardcore, Hardstyle und Hardtechno auf drei Floors, 20 bis 6 Uhr.",
     "lat": 49.4683637,
-    "lng": 8.5239462
+    "lng": 8.5239462,
+    "about": "Toxicator ist seit 2009 fester Termin am ersten Dezember-Samstag in der Mannheimer Maimarkthalle. Aus bescheidenen 3.600 Besuchern bei der ersten Ausgabe ist längst das größte Harder-Styles-Festival Süddeutschlands geworden — die Ausgabe 2026 war mit rund 14.000 Besuchern ausverkauft. Auf drei Floors laufen Hardcore, Hardstyle und Hardtechno, kompromisslos wie der Name verspricht. Die 17. Ausgabe findet am Samstag, 4. Dezember 2027, von 20 bis 6 Uhr statt; der Einlass ist ab 16 Jahren (16- und 17-Jährige brauchen eine Begleitperson und eine Einverständniserklärung). Das Festival ist cashless.",
+    "anfahrt": "Adresse fürs Navi: Xaver-Fuhr-Straße 101, 68163 Mannheim — die Maimarkthalle liegt direkt neben der A656. Parkplätze P1-P3 liegen am nächsten zum Gelände, der Großparkplatz P20 hat zusätzlich E-Ladesäulen; die Tagesparkgebühr beträgt 6 Euro. Ein Wohnmobil-Stellplatz ist rund 5 Gehminuten entfernt vorhanden."
   }
 ];
 
