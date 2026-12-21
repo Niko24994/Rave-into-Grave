@@ -330,6 +330,10 @@ const KNOWN_FALSE_POSITIVES = new Set([
 // laufend weitere (falsche) Termine liefert — neue Daten unter diesem Namen
 // werden komplett ignoriert.
 const SINGLE_DATE_SERIES = new Set([
+  'openbeatz2026', // echter Termin 24.-26.07.2026; die Quelle liefert taeglich ein gleitendes Rollover-Datum (21.12., 23.12. ...)
+  'openbeatz2027', // echter Termin 23.-25.07.2027 (bereits gelistet); gleiches Rollover-Problem
+  'weareonehydropoolsesh2026', // echter Termin 22.08.2026; Quelle liefert Fehltermine (31.12. u.a.)
+  'weareonehydropoolsesh2027', // 2027 noch nicht bestaetigt; Auto-Funde (Jan-Nov) waren Fehltreffer
   'futurebeatzzfestival2026', // echter Termin 29.08.2026, Quelle liefert woechentlich neue Clubnacht-Daten
   'goaworldhalloweenspecial2', // echter Termin 23.10.2026; der 5.12. war eine Ue30-Party (Venue-Seite), kein Goa World
   'nibiriifestival2026', // echter Termin 28.-30.08.2026; die Quelle liefert immer wieder Clubshow-/Silvester-Termine
