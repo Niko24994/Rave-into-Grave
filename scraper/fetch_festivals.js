@@ -1234,6 +1234,18 @@ function nameKey(name) {
   return name.toLowerCase().replace(/[^a-z0-9]/g, '').substring(0, 25);
 }
 
+// Prueft KNOWN_FALSE_POSITIVES mit ±1 Tag Toleranz (UTC-sicher).
+function isKnownFalsePositive(name, iso) {
+  const nk = nameKey(name);
+  const base = new Date(iso + 'T00:00:00Z');
+  if (isNaN(base)) return KNOWN_FALSE_POSITIVES.has(nk + iso);
+  for (const delta of [0, -1, 1]) {
+    const d = new Date(base.getTime() + delta * 86400000).toISOString().slice(0, 10);
+    if (KNOWN_FALSE_POSITIVES.has(nk + d)) return true;
+  }
+  return false;
+}
+
 // Basisname ohne Jahreszahl, für proximity-Dedup
 function baseName(name) {
   return name.toLowerCase().replace(/\d{4}/g, '').replace(/[^a-z]/g, '').substring(0, 20);
@@ -1256,7 +1268,9 @@ function mergeIntoExisting(existing, candidates) {
 
     // 1.1 Bekannter Falsch-Fund (s. KNOWN_FALSE_POSITIVES oben) — manuell
     // geprueft und ohne verlaessliche Quelle fuer dieses Datum verworfen.
-    if (KNOWN_FALSE_POSITIVES.has(key)) {
+    // Toleranz ±1 Tag: Rollover-Fehlfunde tauchen oft um einen Tag verschoben
+    // wieder auf (z.B. 24.01. gesperrt -> naechster Lauf liefert 25.01.).
+    if (isKnownFalsePositive(c.name, c.date)) {
       console.log(`  ⏸  ${c.name} (${c.date}) übersprungen — bekannter Falsch-Fund ohne verlässliche Quelle (KNOWN_FALSE_POSITIVES)`);
       continue;
     }
