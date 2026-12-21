@@ -2710,6 +2710,22 @@ const festivals = [
     "anfahrt": "Adresse: ICS Internationales Congresscenter Stuttgart, Messepiazza 1, 70629 Stuttgart. Ab Stuttgart Hauptbahnhof mit der S-Bahn (S2/S3 Richtung Flughafen/Messe) in ca. 27 Minuten zum Gelände. Rund 6.700 Besucherparkplätze stehen zur Verfügung, u.a. die Tiefgarage unter der Messepiazza (P22/P23) sowie das Bosch-Parkhaus über die A8 (P20/P21)."
   },
   {
+    "name": "OPEN BEATZ 2026",
+    "date": "2026-12-23",
+    "dateDisplay": "23. Dezember 2026",
+    "location": "bei Herzogenaurach, Nürnberg",
+    "genre": [
+      "Techno",
+      "Hard Techno",
+      "EDM"
+    ],
+    "url": "https://www.openbeatz.de",
+    "soldOut": false,
+    "description": "Bayerisches Open-Air bei Nürnberg — hartes Line-up, mehrtägiges Camping, keine Kompromisse.",
+    "lat": 49.453872,
+    "lng": 11.077298
+  },
+  {
     "name": "ARMY OF HARDCORE 2026",
     "date": "2026-12-25",
     "dateDisplay": "25. Dezember 2026",
@@ -2757,6 +2773,34 @@ const festivals = [
     "lat": 50.9649372,
     "lng": 7.0125415,
     "anfahrt": "Adresse: Schanzenstraße 6-20, Gebäude 3.12, Köln (Carlswerk Victoria). Der Veranstalter empfiehlt ausdrücklich die Anreise mit der Bahn oder Fahrgemeinschaften, da die Parkmöglichkeiten vor Ort begrenzt sind."
+  },
+  {
+    "name": "WE ARE ONE – HYDRO POOL SESH 2026",
+    "date": "2026-12-31",
+    "dateDisplay": "31. Dezember 2026",
+    "location": "Nidderbad, Nidderau",
+    "genre": [
+      "Techno"
+    ],
+    "url": "https://www.weareonekollektiv.de/hydropoolsesh",
+    "soldOut": false,
+    "description": "Techno am Pool — We Are One verwandelt das Nidderbad bei Frankfurt in eine Open-Air-Bühne.",
+    "lat": 50.2289143,
+    "lng": 8.8742814
+  },
+  {
+    "name": "WE ARE ONE – HYDRO POOL SESH 2027",
+    "date": "2027-01-06",
+    "dateDisplay": "6. Januar 2027",
+    "location": "Nidderbad, Nidderau",
+    "genre": [
+      "Techno"
+    ],
+    "url": "https://www.weareonekollektiv.de/hydropoolsesh",
+    "soldOut": false,
+    "description": "Techno am Pool — We Are One verwandelt das Nidderbad bei Frankfurt in eine Open-Air-Bühne.",
+    "lat": 50.2289143,
+    "lng": 8.8742814
   },
   {
     "name": "BETWEEN THE SEAS WINTER TECHNO FESTIVAL 2027",
@@ -2862,6 +2906,20 @@ const festivals = [
     "lng": 8.0556844,
     "about": "Outside World ist seit 2018 Deutschlands größtes Techno-Classics-Festival und gastiert in rund 14 Städten; Gründer ist DJ Oliver Bensmann alias Revil O. Mit rund 35.000 Besuchern pro Jahr holt die Reihe die Techno-, Trance- und Hands-up-Klassiker der 90er und frühen 2000er zurück auf die Tanzfläche — oft mit den Szene-Urgesteinen von damals. Am 27. Februar 2027 macht Outside World im Alando Ballhaus in Osnabrück Station, von 20:00 bis 5:00 Uhr. Das Line-up für Osnabrück ist noch nicht veröffentlicht, Tickets laufen über TicketTicker.",
     "anfahrt": "Adresse: Alando Ballhaus (Alando Palais), Pottgraben 58–60, 49074 Osnabrück. Das Alando liegt nur wenige Gehminuten vom Osnabrücker Hauptbahnhof entfernt. Mit dem Auto empfiehlt der Betreiber nahegelegene Parkhäuser in ca. 4–5 Minuten Fußweg: die Salzmarkt-Garage (Holtstraße 37) und die Bahnhofsgarage am Theodor-Heuss-Platz; die Tiefgarage des Holiday Inn nebenan ist vor allem für Hotelgäste gedacht. Mit dem Bus fährt u. a. die Linie 13 ab Neumarkt Richtung Marienhospital — die genaue Haltestelle am besten im Fahrplan prüfen."
+  },
+  {
+    "name": "WE ARE ONE – HYDRO POOL SESH 2027",
+    "date": "2027-03-03",
+    "dateDisplay": "3. März 2027",
+    "location": "Nidderbad, Nidderau",
+    "genre": [
+      "Techno"
+    ],
+    "url": "https://www.weareonekollektiv.de/hydropoolsesh",
+    "soldOut": false,
+    "description": "Techno am Pool — We Are One verwandelt das Nidderbad bei Frankfurt in eine Open-Air-Bühne.",
+    "lat": 50.2289143,
+    "lng": 8.8742814
   },
   {
     "name": "APEX 2027",
@@ -3084,6 +3142,20 @@ const festivals = [
     "lng": 6.9838883,
     "about": "Die PollerWiesen sind eine der bekanntesten Open-Air-Reihen Kölns für Techno und elektronische Musik. Mit dem PollerWiesen Opening am Samstag, 1. Mai 2027, startet die neue Saison im Kölner Jugendpark (zuletzt 12 bis 22 Uhr, ab 16 Jahren). Wer danach weiterfeiern möchte, kann zur PollerWiesen Opening Night ins Bootshaus gehen (zuletzt 22 bis 7 Uhr, ab 18 Jahren, eigener Eintritt beachten). Das Line-up wird üblicherweise kurz vor der Veranstaltung bekannt gegeben; Tickets sind bereits im Verkauf, optional mit Ticketversicherung. Das Hauptfestival in Dortmund fällt 2027 wegen Änderungen am Revierpark Wischlingen aus — umso mehr lohnt sich der Start in Köln.",
     "anfahrt": "Adresse: Kölner Jugendpark an der Zoobrücke (rechtsrheinisch, Köln). Mit den Buslinien 150, 260 oder SB25 bis „Thermalbad“, von dort ca. 5 Minuten zu Fuß. Alternativ mit der Linie 18 bis „Zoo/Flora“ und über die Zoobrücke ca. 20 Minuten (1,7 km) zu Fuß zum Eingang. Das Bootshaus für die Opening Night liegt im Auenweg 173, 51063 Köln. Die Angaben stammen aus 2026 — bitte vor dem Termin auf pollerwiesen.org prüfen."
+  },
+  {
+    "name": "WE ARE ONE – HYDRO POOL SESH 2027",
+    "date": "2027-05-05",
+    "dateDisplay": "5. Mai 2027",
+    "location": "Nidderbad, Nidderau",
+    "genre": [
+      "Techno"
+    ],
+    "url": "https://www.weareonekollektiv.de/hydropoolsesh",
+    "soldOut": false,
+    "description": "Techno am Pool — We Are One verwandelt das Nidderbad bei Frankfurt in eine Open-Air-Bühne.",
+    "lat": 50.2289143,
+    "lng": 8.8742814
   },
   {
     "name": "RAVE AND SUN FESTIVAL 2027",
@@ -3582,6 +3654,20 @@ const festivals = [
     "description": "2 Tage, 26 Stunden, 40+ Acts — We Are One bringt Techno, Hard Techno und Trance ins MTW Offenbach.",
     "lat": 50.1116159,
     "lng": 8.7388659
+  },
+  {
+    "name": "WE ARE ONE – HYDRO POOL SESH 2027",
+    "date": "2027-07-03",
+    "dateDisplay": "3. Juli 2027",
+    "location": "Nidderbad, Nidderau",
+    "genre": [
+      "Techno"
+    ],
+    "url": "https://www.weareonekollektiv.de/hydropoolsesh",
+    "soldOut": false,
+    "description": "Techno am Pool — We Are One verwandelt das Nidderbad bei Frankfurt in eine Open-Air-Bühne.",
+    "lat": 50.2289143,
+    "lng": 8.8742814
   },
   {
     "name": "AIRBEAT ONE 2027",
@@ -4679,6 +4765,20 @@ const festivals = [
     "anfahrt": "Adresse: Am Freizeitpark 2, 30900 Wedemark (Spaßbad Wedemark). Mit der Bahn ab Hannover Hauptbahnhof mit der S4 bis Mellendorf (ca. 23 Minuten), von dort rund 500 Meter zu Fuß. Mit dem Auto über die A7, Ausfahrt 52-Mellendorf, dann Richtung Gailhof/Mellendorf — das Spaßbad liegt nach wenigen Minuten links."
   },
   {
+    "name": "WE ARE ONE – HYDRO POOL SESH 2027",
+    "date": "2027-09-18",
+    "dateDisplay": "18. September 2027",
+    "location": "Nidderbad, Nidderau",
+    "genre": [
+      "Techno"
+    ],
+    "url": "https://www.weareonekollektiv.de/hydropoolsesh",
+    "soldOut": false,
+    "description": "Techno am Pool — We Are One verwandelt das Nidderbad bei Frankfurt in eine Open-Air-Bühne.",
+    "lat": 50.2289143,
+    "lng": 8.8742814
+  },
+  {
     "name": "SYNDICATE 2027",
     "date": "2027-10-02",
     "dateDisplay": "2. Oktober 2027",
@@ -4696,6 +4796,20 @@ const festivals = [
     "lng": 7.4598369,
     "about": "Syndicate startete 2007 mit rund 10.000 Besuchern in den Dortmunder Westfalenhallen — heute ist es Deutschlands größtes Indoor-Festival für die härteren Spielarten elektronischer Musik, mit bis zu 20.000 Besuchern. 2027 feiert Syndicate sein 20-jähriges Bestehen: Die Halle wird für eine Nacht zur „WestfalenHELL\" — mehrere Floors für Mainstage, Uptempo, Hardstyle und Early Hardcore, von treibendem Hardstyle bis zu kompromisslosem Hardcore. Von 19 bis 5 Uhr sind limitierte Early-Bird-Tickets mit exklusivem Souvenir-Ticket erhältlich.",
     "anfahrt": "Adresse: Rheinlanddamm 200, 44139 Dortmund. Der Dortmunder Hauptbahnhof liegt nur wenige Gehminuten entfernt — nach Mitternacht fahren zusätzliche Verstärker-Bahnen der U45 im 30-Minuten-Takt zwischen Westfalenhallen und Hauptbahnhof. Parkplätze (A1-A8) direkt am Gelände kosten 11 Euro an der Kasse bzw. 15,50 Euro online im Voraus; weitere Parkflächen (C-F) in der Umgebung werden von DOPARK betrieben."
+  },
+  {
+    "name": "WE ARE ONE – HYDRO POOL SESH 2027",
+    "date": "2027-11-06",
+    "dateDisplay": "6. November 2027",
+    "location": "Nidderbad, Nidderau",
+    "genre": [
+      "Techno"
+    ],
+    "url": "https://www.weareonekollektiv.de/hydropoolsesh",
+    "soldOut": false,
+    "description": "Techno am Pool — We Are One verwandelt das Nidderbad bei Frankfurt in eine Open-Air-Bühne.",
+    "lat": 50.2289143,
+    "lng": 8.8742814
   },
   {
     "name": "HARDSHIFT FESTIVAL 2027",
