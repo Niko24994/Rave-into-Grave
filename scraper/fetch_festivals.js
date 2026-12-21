@@ -199,6 +199,9 @@ const KNOWN_FALSE_POSITIVES = new Set([
   // Auto-Funde Nov/Dez 2026: Rollover-Fehltermine (z.B. Deichbrand im Dezember), Auf'm Rave bewusst nicht gelistet
   'deichbrand20262026-11-30',
   'openbeatz20262026-12-03',
+  'openbeatz20262026-12-21',
+  'openbeatz20272027-04-16',
+  'klangtherapiefestival20272027-01-25',
   'openbeatz20272027-04-15',
   'aufmravearena20262026-12-11',
   'aufmravearena20272027-03-13',

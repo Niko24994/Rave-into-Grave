@@ -2710,22 +2710,6 @@ const festivals = [
     "anfahrt": "Adresse: ICS Internationales Congresscenter Stuttgart, Messepiazza 1, 70629 Stuttgart. Ab Stuttgart Hauptbahnhof mit der S-Bahn (S2/S3 Richtung Flughafen/Messe) in ca. 27 Minuten zum Gelände. Rund 6.700 Besucherparkplätze stehen zur Verfügung, u.a. die Tiefgarage unter der Messepiazza (P22/P23) sowie das Bosch-Parkhaus über die A8 (P20/P21)."
   },
   {
-    "name": "OPEN BEATZ 2026",
-    "date": "2026-12-21",
-    "dateDisplay": "21. Dezember 2026",
-    "location": "bei Herzogenaurach, Nürnberg",
-    "genre": [
-      "Techno",
-      "Hard Techno",
-      "EDM"
-    ],
-    "url": "https://www.openbeatz.de",
-    "soldOut": false,
-    "description": "Bayerisches Open-Air bei Nürnberg — hartes Line-up, mehrtägiges Camping, keine Kompromisse.",
-    "lat": 49.453872,
-    "lng": 11.077298
-  },
-  {
     "name": "ARMY OF HARDCORE 2026",
     "date": "2026-12-25",
     "dateDisplay": "25. Dezember 2026",
@@ -2808,22 +2792,6 @@ const festivals = [
     "lng": 14.6682487,
     "about": "Das Waldapotheker Church-Festival verwandelt das Kulturzentrum Johanniskirche in Löbau (Oberlausitz) für zwei Nächte in einen Club: Die Johanniskirche ist ein ehemaliges Gotteshaus, das heute als Kulturzentrum genutzt wird. Am Freitag, 15. Januar 2027, steht die Techno Night mit Felix Kröcher, Human Like Machines, TSBIN, ZP und Fastmix auf dem Programm; am Samstag, 16. Januar, folgt die Drum and Bass Night mit A-Cray, The Duplicates, DJ 3nLight, B on Rave b2b Zero Focus, Under Pressure b2b Electricbounce und Dropz. Beginn ist an beiden Tagen um 21:30 Uhr. Ein eigener Festival-Webauftritt war bei der Recherche nicht zu finden, die Angaben stammen aus dem Veranstaltungskalender der Stadt Löbau und dem Messepark-Löbau-Kalender.",
     "anfahrt": "Adresse: Kulturzentrum Johanniskirche, Johannisplatz 6/8, 02708 Löbau. Löbau ist laut Veranstalter gut mit Bus und Bahn im Nahverkehr erreichbar; die Kirche liegt in der Innenstadt. Mit dem Auto aus Richtung Bautzen über die B6 nach Löbau, dann über Weißenberger Straße/Poststraße zum Promenadenring und zum Nikolaiplatz — von dort sind es ca. 100 Meter. Der öffentliche Parkplatz am Nikolaiplatz ist kostenfrei (werktags ab 18 Uhr, samstags ab 14 Uhr, sonntags ganztägig); ein Behindertenparkplatz liegt direkt vor dem Gebäude am Johannisplatz."
-  },
-  {
-    "name": "KLANGTHERAPIE FESTIVAL 2027",
-    "date": "2027-01-25",
-    "dateDisplay": "25. Januar 2027",
-    "location": "Scherleithen, Plankenfels (Fränkische Schweiz)",
-    "genre": [
-      "Techno",
-      "Trance",
-      "Psytrance"
-    ],
-    "url": "https://www.klangtherapie-festival.de/",
-    "soldOut": false,
-    "description": "Seit über 20 Jahren in der Fränkischen Schweiz — 5 Floors, 100+ DJs/Live-Acts, Techno und Tech-House trifft Trance, Psytrance und Drum-and-Bass. Motto: Techno, Liebe, Anarchie.",
-    "lat": 49.8939869,
-    "lng": 11.3445052
   },
   {
     "name": "HEXON FESTIVAL 2027",
@@ -3029,22 +2997,6 @@ const festivals = [
     "lat": 54.3494378,
     "lng": 13.4718006,
     "anfahrt": "Adresse: Marstall Putbus, Park 6, 18581 Putbus (Rügen). Direkt am Eingang zum Marstall liegt ein meist ausreichend großer Parkplatz am Wreechener Weg; alternativ könnt ihr auch am Markt oder am Circus parken. Kostenpflichtige Parkplätze sind zudem in unmittelbarer Umgebung des Marstalls vorhanden."
-  },
-  {
-    "name": "OPEN BEATZ 2027",
-    "date": "2027-04-16",
-    "dateDisplay": "16. April 2027",
-    "location": "bei Herzogenaurach, Nürnberg",
-    "genre": [
-      "Techno",
-      "Hard Techno",
-      "EDM"
-    ],
-    "url": "https://www.openbeatz.de",
-    "soldOut": false,
-    "description": "Bayerisches Open-Air bei Nürnberg — hartes Line-up, mehrtägiges Camping, keine Kompromisse.",
-    "lat": 49.453872,
-    "lng": 11.077298
   },
   {
     "name": "TRANCE WORLD FESTIVAL 2027",
