@@ -3496,6 +3496,21 @@ const festivals = [
     "anfahrt": "Adresse: Rappbodetalsperre bei Wendefurth (Harz). Mit dem Auto gibt es Parkplätze direkt am Gelände (zuletzt 3,50 Euro, vor Verlassen des Parkplatzes zu zahlen). Mit der Bahn bis Wernigerode, von dort fährt ein Festival-Shuttle (zuletzt ab Hauptbahnhof bzw. Anger Wernigerode, ca. 10 Euro pro Strecke, im Bus zahlbar) direkt zum Gelände. Alternativ aus Blankenburg mit Linie 263 bis „Wendefurth Oberbecken“ und weiter mit Linie 260 Richtung Rappbodetalsperre. Shuttle-Zeiten und Preise für 2027 bitte vorab auf der Festivalseite prüfen."
   },
   {
+    "name": "THIRD EYE FESTIVAL 2027",
+    "date": "2027-06-27",
+    "dateDisplay": "27. Juni 2027",
+    "location": "Oakyard Grounds, Wilhelmsburg (Vorpommern)",
+    "genre": [
+      "Techno",
+      "Experimental"
+    ],
+    "url": "https://www.thirdeyefestival.de/",
+    "soldOut": false,
+    "description": "Psychedelic Techno Gathering im Wald bei Berlin — DJ Nobu, Erika, Cio D'Or und Decoder über vier Tage im Underground-Kosmos.",
+    "lat": 53.6252409,
+    "lng": 13.8374395
+  },
+  {
     "name": "HEIDEWITZKA FESTIVAL 2027",
     "date": "2027-07-01",
     "endDate": "2027-07-03",
