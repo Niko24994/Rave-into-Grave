@@ -2759,6 +2759,22 @@ const festivals = [
     "anfahrt": "Adresse: Schanzenstraße 6-20, Gebäude 3.12, Köln (Carlswerk Victoria). Der Veranstalter empfiehlt ausdrücklich die Anreise mit der Bahn oder Fahrgemeinschaften, da die Parkmöglichkeiten vor Ort begrenzt sind."
   },
   {
+    "name": "FUTURE BEATZZ FESTIVAL 2027",
+    "date": "2027-01-02",
+    "dateDisplay": "2. Januar 2027",
+    "location": "Nordstrand Cospudener See, Leipzig",
+    "genre": [
+      "Techno",
+      "Electronic",
+      "Hard Techno"
+    ],
+    "url": "https://www.leipzig-beatzz.de/",
+    "soldOut": false,
+    "description": "Electronic Festival an der Hacienda Cospuden bei Leipzig — Techno und Hard Techno am Wasser.",
+    "lat": 51.2859671,
+    "lng": 12.3461028
+  },
+  {
     "name": "BETWEEN THE SEAS WINTER TECHNO FESTIVAL 2027",
     "date": "2027-01-09",
     "dateDisplay": "9. Januar 2027",
