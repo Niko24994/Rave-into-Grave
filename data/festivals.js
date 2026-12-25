@@ -2775,6 +2775,21 @@ const festivals = [
     "lng": 12.3461028
   },
   {
+    "name": "AFFENKÄFIG FESTIVAL 2027",
+    "date": "2027-01-03",
+    "dateDisplay": "3. Januar 2027",
+    "location": "Mendig, Rheinland-Pfalz",
+    "genre": [
+      "Techno",
+      "Electronic"
+    ],
+    "url": "https://www.affenkaefig-festival.de",
+    "soldOut": false,
+    "description": "Elektronisches Musikfestival — 2027 war ausverkauft, Vorverkauf für 2027 hat bereits begonnen.",
+    "lat": 50.3720933,
+    "lng": 7.2812427
+  },
+  {
     "name": "BETWEEN THE SEAS WINTER TECHNO FESTIVAL 2027",
     "date": "2027-01-09",
     "dateDisplay": "9. Januar 2027",
