@@ -280,9 +280,9 @@ const EXTRA_CSS = reel => `
 // ─── Seiten-Inhalte ───
 function coverBody(st, reel) {
   return `<div class="center">
-    <div class="big" style="font-size:${reel ? 330 : 250}px">${st.total}</div>
-    <div style="font-weight:800;font-size:${reel ? 64 : 50}px;color:#fff;text-transform:uppercase;margin-top:${reel ? 10 : 4}px">Festivals bisher angekündigt</div>
-    <div class="fact" style="margin-top:${reel ? 34 : 22}px">Techno · Hard Techno · Schranz<br>Trance · Psytrance &amp; mehr<br>in ganz Deutschland</div>
+    <div class="big" style="font-size:${reel ? 230 : 190}px">${st.total}</div>
+    <div style="font-weight:800;font-size:${reel ? 64 : 50}px;color:#fff;text-transform:uppercase;margin-top:${reel ? 10 : 4}px">Festivals angekündigt</div>
+    <div class="fact" style="margin-top:${reel ? 34 : 22}px">Vom ${esc(st.span)}<br>in ganz Deutschland</div>
     <div class="note" style="margin-top:${reel ? 56 : 34}px">Nur die <b>bisher bekannten Termine</b> —<br>im Laufe des Jahres kommen laufend neue dazu.</div>
   </div>`;
 }
@@ -300,11 +300,10 @@ function statsBody(st, year, reel) {
   }).join('');
   return `<div class="center">
     <svg width="${total}" height="${chartH + 110}" viewBox="0 0 ${total} ${chartH + 110}" xmlns="http://www.w3.org/2000/svg">${bars}</svg>
-    <div class="chips" style="margin-top:${reel ? 40 : 22}px">${st.genres.map(([g, n]) => `<span class="chip">${esc(g)}<b>${n}</b></span>`).join('')}</div>
     <div class="fact" style="margin-top:${reel ? 40 : 24}px">
       Stärkster Monat: <b>${MONTHS[st.maxMonth]}</b> mit ${st.perMonth[st.maxMonth]} Festivals<br>
       Meiste Starts an einem Tag: <b>${esc(st.busy.label)}</b> (${st.busy.count})<br>
-      Mehrtägige Festivals: <b>${st.multiDay}</b> · Saison: ${esc(st.span)}
+      Mehrtägige Festivals: <b>${st.multiDay}</b>
     </div>
     <div class="note" style="margin-top:${reel ? 40 : 22}px;font-size:${reel ? 26 : 21}px">Stand: bisher angekündigte Termine — es kommen laufend neue dazu.</div>
   </div>`;
