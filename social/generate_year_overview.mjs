@@ -27,7 +27,6 @@ const H_SLIDE = 1350;
 const H_REEL = 1920;
 const ROWS_PER_SLIDE = 10;
 const MAX_SLIDES = 20;
-const REEL_PAGE_SECONDS = 5;
 
 // ─── Tools ───
 function findChrome() {
@@ -171,7 +170,7 @@ const SEASONS = [
   { name: 'Sep–Dez', color: '#b87bff', test: m => m >= 8 },
 ];
 
-function mapSvg(fests, mapH) {
+function mapSvg(fests, mapH, opts = {}) {
   const latMin = 47.1, latMax = 55.15, lngMin = 5.6, lngMax = 15.2;
   const k = Math.cos(51 * Math.PI / 180);
   const mapW = Math.round(mapH * ((lngMax - lngMin) * k) / (latMax - latMin));
@@ -179,10 +178,16 @@ function mapSvg(fests, mapH) {
   const py = lat => ((latMax - lat) / (latMax - latMin)) * mapH;
   const outline = GERMANY.map(([la, lo]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(' ');
   const r = Math.round(mapH / 100);
-  const dots = fests.map(f => {
+  const shown = opts.upTo == null ? fests : fests.filter(f => monthOf(f) <= opts.upTo);
+  const dot = (f, hl) => {
     const s = SEASONS.find(s => s.test(monthOf(f)));
-    return `<circle cx="${px(f.lng).toFixed(1)}" cy="${py(f.lat).toFixed(1)}" r="${r}" fill="${s.color}" fill-opacity="0.82" stroke="#0a0606" stroke-width="1.6"/>`;
-  }).join('');
+    const x = px(f.lng).toFixed(1), y = py(f.lat).toFixed(1);
+    if (!hl) return `<circle cx="${x}" cy="${y}" r="${r}" fill="${s.color}" fill-opacity="0.82" stroke="#0a0606" stroke-width="1.6"/>`;
+    return `<circle cx="${x}" cy="${y}" r="${(r * 3.2).toFixed(1)}" fill="${s.color}" fill-opacity="0.25"/>`
+      + `<circle cx="${x}" cy="${y}" r="${(r * 1.7).toFixed(1)}" fill="${s.color}" stroke="#fff" stroke-width="3"/>`;
+  };
+  const dots = shown.filter(f => monthOf(f) !== opts.hl).map(f => dot(f, false)).join('')
+    + shown.filter(f => monthOf(f) === opts.hl).map(f => dot(f, true)).join('');
   const labels = MAP_CITIES.map(([n, la, lo, side]) => {
     const left = side === 'l';
     return `<text x="${(px(lo) + (left ? -(r + 12) : r + 12)).toFixed(1)}" y="${(py(la) + 7).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}" font-family="'Share Tech Mono',monospace" font-size="${Math.round(mapH / 34)}" fill="#cfcfcf" stroke="#0a0606" stroke-width="5" paint-order="stroke">${n}</text>`;
@@ -302,7 +307,6 @@ function statsBody(st, year, reel) {
     <svg width="${total}" height="${chartH + 110}" viewBox="0 0 ${total} ${chartH + 110}" xmlns="http://www.w3.org/2000/svg">${bars}</svg>
     <div class="fact" style="margin-top:${reel ? 40 : 24}px">
       Stärkster Monat: <b>${MONTHS[st.maxMonth]}</b> mit ${st.perMonth[st.maxMonth]} Festivals<br>
-      Meiste Starts an einem Tag: <b>${esc(st.busy.label)}</b> (${st.busy.count})<br>
       Mehrtägige Festivals: <b>${st.multiDay}</b>
     </div>
     <div class="note" style="margin-top:${reel ? 40 : 22}px;font-size:${reel ? 26 : 21}px">Stand: bisher angekündigte Termine — es kommen laufend neue dazu.</div>
@@ -310,6 +314,20 @@ function statsBody(st, year, reel) {
 }
 function mapBody(fests, reel) {
   return `<div class="center">${mapSvg(fests, reel ? 1060 : 890)}
+    <div class="legend">${SEASONS.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>
+  </div>`;
+}
+function mapAnimBody(fests, m) {
+  const ticker = m == null
+    ? `<div class="big" style="font-size:84px">${fests.length}</div><div class="fact">Festivals · Januar bis Dezember</div>`
+    : (() => {
+        const n = fests.filter(f => monthOf(f) === m).length;
+        const cum = fests.filter(f => monthOf(f) <= m).length;
+        return `<div class="big" style="font-size:84px">${MONTHS[m].toUpperCase()}</div><div class="fact"><b>+${n}</b> neu · ${cum} bisher</div>`;
+      })();
+  return `<div class="center">
+    <div style="height:175px;display:flex;flex-direction:column;justify-content:center;align-items:center">${ticker}</div>
+    ${mapSvg(fests, 930, { upTo: m == null ? null : m, hl: m == null ? -1 : m })}
     <div class="legend">${SEASONS.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>
   </div>`;
 }
@@ -397,26 +415,31 @@ async function main() {
   });
   if (truncs.length) console.warn('⚠️  Abgeschnittene Texte (bitte kürzen):\n  - ' + truncs.join('\n  - '));
 
-  // Teaser-Reel: Cover, Zahlen, Karte
-  const reelPages = [
-    { title: `FESTIVALS <span class="accent">${year}</span>`, subtitle: 'DIE JAHRESÜBERSICHT', body: coverBody(st, true) },
-    { title: `${year} IN <span class="accent">ZAHLEN</span>`, subtitle: 'FESTIVALS PRO MONAT', body: statsBody(st, year, true) },
-    { title: `DEUTSCHLAND <span class="accent">${year}</span>`, subtitle: 'ALLE FESTIVALS AUF DER KARTE', body: mapBody(fests, true) },
-  ];
-  const reelFiles = reelPages.map((p, i) => {
-    const f = path.join(WORK_DIR, `year_reel_${i + 1}.png`);
-    render(chrome, frame({ mode: 'reel', h: H_REEL, title: p.title, subtitle: p.subtitle, body: p.body }), f, H_REEL);
+  // Teaser-Reel: Cover, Zahlen, Karte (Monat für Monat aufgebaut)
+  const COVER_S = 4, STATS_S = 4.5, MONTH_S = 0.5, HOLD_S = 2;
+  const reelRender = (name, title, subtitle, body) => {
+    const f = path.join(WORK_DIR, `year_reel_${name}.png`);
+    render(chrome, frame({ mode: 'reel', h: H_REEL, title, subtitle, body }), f, H_REEL);
     return f;
-  });
-  const total = REEL_PAGE_SECONDS * reelFiles.length;
+  };
+  const mapTitle = `DEUTSCHLAND <span class="accent">${year}</span>`;
+  const segs = [];
+  let t = 0;
+  segs.push({ file: reelRender('cover', `FESTIVALS <span class="accent">${year}</span>`, 'DIE JAHRESÜBERSICHT', coverBody(st, true)), s: t, e: (t += COVER_S) });
+  segs.push({ file: reelRender('stats', `${year} IN <span class="accent">ZAHLEN</span>`, 'FESTIVALS PRO MONAT', statsBody(st, year, true)), s: t, e: (t += STATS_S) });
+  for (let m = 0; m < 12; m++) {
+    if (!st.perMonth[m]) continue;
+    segs.push({ file: reelRender(`map_${m}`, mapTitle, 'SO FÜLLT SICH DER KALENDER', mapAnimBody(fests, m)), s: t, e: (t += MONTH_S) });
+  }
+  segs.push({ file: reelRender('map_final', mapTitle, 'ALLE FESTIVALS AUF DER KARTE', mapAnimBody(fests, null)), s: t, e: (t += HOLD_S) });
+  const total = Math.round(t * 100) / 100;
   const outVideo = path.join(outDir, `${year}_teaser_reel.mp4`);
   const inputs = ['-stream_loop', '-1', '-i', path.join(ROOT, 'bg.mp4')];
-  reelFiles.forEach(f => inputs.push('-loop', '1', '-t', String(total), '-i', f));
+  segs.forEach(g => inputs.push('-loop', '1', '-t', String(total), '-i', g.file));
   let filter = `[0:v]scale=-2:${H_REEL},crop=${W}:${H_REEL},eq=brightness=-0.06:saturation=0.9[bg];`;
   let prev = 'bg';
-  reelFiles.forEach((_, i) => {
-    const s = i * REEL_PAGE_SECONDS, e = s + REEL_PAGE_SECONDS;
-    filter += `[${prev}][${i + 1}:v]overlay=enable='between(t,${s},${e})'[v${i + 1}];`;
+  segs.forEach((g, i) => {
+    filter += `[${prev}][${i + 1}:v]overlay=enable='between(t,${g.s},${g.e})'[v${i + 1}];`;
     prev = `v${i + 1}`;
   });
   filter = filter.replace(/;$/, '');
