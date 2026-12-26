@@ -2777,6 +2777,22 @@ const festivals = [
     "anfahrt": "Adresse: Kurhaus Baden-Baden, Kaiserallee 1, 76530 Baden-Baden. Mit dem Auto stehen drei Parkmöglichkeiten zur Wahl: die Tiefgarage Kurhaus direkt am Veranstaltungsort, das City-Parkhaus (Lichtentaler Str. 37, 410 Stellplätze) und die Kongresshausgarage (Augustaplatz 3, wenige Minuten zu Fuß). Der Veranstalter empfiehlt, früh anzureisen. Mit dem ÖPNV fährt vom Bahnhof Baden-Baden ein Bus bis zur Haltestelle „Kurhaus / Berthold Platz“. Shuttle und Camping gibt es nicht."
   },
   {
+    "name": "FUTURE BEATZZ FESTIVAL 2027",
+    "date": "2027-01-08",
+    "dateDisplay": "8. Januar 2027",
+    "location": "Nordstrand Cospudener See, Leipzig",
+    "genre": [
+      "Techno",
+      "Electronic",
+      "Hard Techno"
+    ],
+    "url": "https://www.leipzig-beatzz.de/",
+    "soldOut": false,
+    "description": "Electronic Festival an der Hacienda Cospuden bei Leipzig — Techno und Hard Techno am Wasser.",
+    "lat": 51.2859671,
+    "lng": 12.3461028
+  },
+  {
     "name": "BETWEEN THE SEAS WINTER TECHNO FESTIVAL 2027",
     "date": "2027-01-09",
     "dateDisplay": "9. Januar 2027",
