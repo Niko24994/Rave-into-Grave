@@ -2791,7 +2791,8 @@ const festivals = [
     "lat": 54.0728,
     "lng": 9.9908,
     "about": "Der winterliche Ableger des Between The Seas Festivals bringt treibenden Techno und EDM in die Holstenhallen Neumünster — mit Main Stage und Classic Stage für zwei musikalische Welten unter einem Dach. Wo das Sommer-Original auf Open-Air-Atmosphäre in Schleswig-Holstein setzt, holt die Winter-Ausgabe das gleiche Festivalgefühl ins Indoor-Format, inklusive spektakulärer Lightshow.",
-    "anfahrt": "Adresse: Holstenhallen Neumünster, Justus-von-Liebig-Straße 2–4, 24537 Neumünster — direkt an der Autobahnausfahrt Neumünster-Nord (A7, Hamburg–Flensburg/Kiel); Parkplätze sind in ausreichender Zahl vorhanden. Mit der Bahn bis Bahnhof Neumünster (IC-Halt auf der Strecke Hamburg–Kiel/Flensburg), von dort weiter mit Bus oder Taxi. Camper können laut Quellen ab 13 Uhr anreisen, der Einlass ist ab 18 Uhr; Tickets gibt es nicht an der Abendkasse. Ein offizieller Shuttle ist nicht bekannt."
+    "anfahrt": "Adresse: Holstenhallen Neumünster, Justus-von-Liebig-Straße 2–4, 24537 Neumünster — direkt an der Autobahnausfahrt Neumünster-Nord (A7, Hamburg–Flensburg/Kiel); Parkplätze sind in ausreichender Zahl vorhanden. Mit der Bahn bis Bahnhof Neumünster (IC-Halt auf der Strecke Hamburg–Kiel/Flensburg), von dort weiter mit Bus oder Taxi. Camper können laut Quellen ab 13 Uhr anreisen, der Einlass ist ab 18 Uhr; Tickets gibt es nicht an der Abendkasse. Ein offizieller Shuttle ist nicht bekannt.",
+    "reelName": "BETWEEN THE SEAS WINTER"
   },
   {
     "name": "WALDAPOTHEKER CHURCH-FESTIVAL 2027",
@@ -2875,7 +2876,8 @@ const festivals = [
     "lat": 53.549278,
     "lng": 9.96462,
     "about": "Mit „The Last Dance“ feiert Spirit of Goa am Samstag, 30. Januar 2027, ab 22 Uhr (Ende Sonntag gegen 8 Uhr) das letzte Mal im Docks & Prinzenbar auf der Hamburger Reeperbahn — laut Veranstalter AudioPlay Events verlässt das Docks nach 38 Jahren seinen Standort am Spielbudenplatz. Auf zwei Floors treten unter anderem Blastoyz (Israel), Querox, Symphonix, Hatikwa, Cloud7, Dropnik, Allegra Leeroy, Dlusion, Benni Moon, Plus One und DJane Kimie auf. Dazu gibt es eine Lasershow in voller Farbe und UV-Deko. Einlass ist ab 18 Jahren, ausdrücklich ohne Ausnahmen. Der Vorverkauf läuft über ticket-planet.com, eine Abendkasse öffnet ab 22 Uhr; einen Preis nennt der Veranstalter nicht. Hinweis: Die Angaben stammen vom Veranstalter über Goabase und Shamanz, die Docks-Seite selbst listet das Event noch nicht.",
-    "anfahrt": "Adresse: Docks & Prinzenbar, Spielbudenplatz 19, 20359 Hamburg (St. Pauli, direkt an der Reeperbahn). Am besten mit der U-Bahn U3 bis „St. Pauli“ (zusätzlich die Buslinien 16 und 112) oder mit der S-Bahn (S1, S3) bis „Reeperbahn“, von dort etwa 10 Minuten zu Fuß. Ein eigenes Parkhaus gibt es nicht, Parkplätze auf St. Pauli sind knapp — das Docks bittet darum, öffentliche Verkehrsmittel zu nutzen."
+    "anfahrt": "Adresse: Docks & Prinzenbar, Spielbudenplatz 19, 20359 Hamburg (St. Pauli, direkt an der Reeperbahn). Am besten mit der U-Bahn U3 bis „St. Pauli“ (zusätzlich die Buslinien 16 und 112) oder mit der S-Bahn (S1, S3) bis „Reeperbahn“, von dort etwa 10 Minuten zu Fuß. Ein eigenes Parkhaus gibt es nicht, Parkplätze auf St. Pauli sind knapp — das Docks bittet darum, öffentliche Verkehrsmittel zu nutzen.",
+    "reelName": "SPIRIT OF GOA – THE LAST DANCE"
   },
   {
     "name": "INTACT EXPANDA 2027",
