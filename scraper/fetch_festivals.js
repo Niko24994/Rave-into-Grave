@@ -196,6 +196,8 @@ const NO_WEBSITE_YET = new Set([
 // Quelle fuer ein echtes Datum ergeben haben. Exakter nameKey()+date-Schluessel,
 // damit ein spaeteres, echtes Datum (anderer Tag) nicht ebenfalls blockiert wird.
 const KNOWN_FALSE_POSITIVES = new Set([
+  // Audit 26.12.2026: Teletech 2027 – kein 2027-Termin auf der Veranstalterseite, nur 2026-Ausgabe
+  'teletechfestival20272027-03-12',
   // Auto-Funde 22.-25.12.2026: Rollover ohne verlässliche Quelle (Future Beatzz Jan, Affenkäfig Jan, Third Eye 2027 noch nicht angekündigt)
   'futurebeatzzfestival20272027-01-02',
   'affenkfigfestival20272027-01-03',

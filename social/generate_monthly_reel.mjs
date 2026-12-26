@@ -38,6 +38,10 @@ const PER_PAGE = 9;
 // Content) wird kuerzer angezeigt, wenn kaum noch Festivals draufpassen —
 // auch wenn diese "letzte" Seite zufaellig die einzige Seite ist.
 function pageDurations(groups) {
+  // Optionales 3. CLI-Argument: Gesamtlaenge in Sekunden (gleichmaessig auf die
+  // Seiten verteilt), z.B. `node generate_monthly_reel.mjs 2027-01 12`.
+  const total = Number(process.argv[3]);
+  if (total > 0) return groups.map(() => total / groups.length);
   return groups.map((g, i) => {
     const isLast = i === groups.length - 1;
     return isLast && g.length <= SHORT_THRESHOLD ? SHORT_SECONDS : DEFAULT_SECONDS;

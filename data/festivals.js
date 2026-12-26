@@ -2751,7 +2751,7 @@ const festivals = [
       "Techno"
     ],
     "url": "https://www.unrealgermany.de/",
-    "soldOut": false,
+    "soldOut": true,
     "description": "Silvester mit purem Dark Techno — Unreal läutet das neue Jahr in der Carlswerk Victoria ein.",
     "about": "Unreal ist bekannt für kompromisslose Hard-Techno-Line-ups in ungewöhnlichen Industrie-Locations — zu Silvester wird daraus ein dunkler, hochenergetischer Rave in der Carlswerk Victoria, einer 2018 eröffneten Eventhalle auf dem ehemaligen Gelände der Kölner Kabelfabrik Felten & Guillaume mit Platz für 1.600 Menschen. Statt Feuerwerk und Sektempfang: reiner, schonungsloser Techno-Sound zum Jahreswechsel.",
     "lat": 50.9649372,
@@ -2933,22 +2933,6 @@ const festivals = [
     "anfahrt": "Adresse: Xaver-Fuhr-Straße 101, 68163 Mannheim. Die Haltestelle Mannheim Arena/Maimarkt der Rhein-Neckar-S-Bahn liegt rund 1.000 Meter vom Gelände entfernt. Parkplätze direkt am Veranstaltungsort kosten 6 Euro pro Fahrzeug."
   },
   {
-    "name": "TELETECH FESTIVAL 2027",
-    "date": "2027-03-12",
-    "dateDisplay": "12. März 2027",
-    "location": "DM Arena, Rheinstetten (Karlsruhe)",
-    "genre": [
-      "Techno"
-    ],
-    "url": "https://teletech-events.de/",
-    "soldOut": false,
-    "description": "Reines Techno-Line-up in der DM Arena bei Karlsruhe.",
-    "lat": 48.9694,
-    "lng": 8.3277,
-    "about": "Teletech kehrt für seine Ausgabe in die dm-arena in Rheinstetten zurück — eine der vier Messehallen der Messe Karlsruhe mit Platz für 14.000 Menschen. Über 9.000 Besucher feierten bei der letzten Ausgabe, begleitet von einer Food-Mile mit Foodtrucks und einem eigenen Awareness-Team für respektvollen Umgang miteinander.",
-    "anfahrt": "Adresse: Messeallee 1, 76287 Rheinstetten (DM Arena/Messe Karlsruhe). Mit der Stadtbahnlinie S2 ab Karlsruhe Innenstadt erreichbar (Spätverbindungen eingeschränkt); zusätzlich verkehrt ein Messe-Express-Shuttle ab Karlsruhe Hauptbahnhof (alle 30 Minuten, 20:30-1:00 Uhr) sowie ein Shuttle ab Karlsruhe Entenfang (alle 10 Minuten, 21:00-1:00 Uhr). Parkplätze sind direkt am Haupteingang der dm-arena sowie am S2-Bahnhof vorhanden (rund 7.000 Stellplätze auf dem Messegelände)."
-  },
-  {
     "name": "SNOWBEAT FESTIVAL 2027",
     "date": "2027-03-13",
     "dateDisplay": "13. März 2027",
@@ -3053,8 +3037,7 @@ const festivals = [
   {
     "name": "TRANCE WORLD FESTIVAL 2027",
     "date": "2027-04-17",
-    "endDate": "2027-04-18",
-    "dateDisplay": "17.–18. April 2027",
+    "dateDisplay": "17. April 2027",
     "location": "Max Nachttheater, Kiel",
     "genre": [
       "Trance"
