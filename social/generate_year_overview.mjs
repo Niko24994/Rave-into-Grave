@@ -154,13 +154,21 @@ function hotspots(fests) {
 
 // ─── Deutschlandkarte (stilisierter Umriss + Festival-Punkte) ───
 const GERMANY = [
-  [54.90, 8.63], [54.80, 9.45], [54.45, 10.20], [54.45, 11.10], [53.95, 10.85], [53.90, 11.45], [54.20, 12.10],
-  [54.45, 12.60], [54.65, 13.40], [53.93, 14.25], [53.50, 14.20], [52.90, 14.45], [52.35, 14.60], [51.80, 14.70],
-  [51.45, 14.95], [51.05, 14.85], [50.85, 14.30], [50.40, 12.10], [50.25, 12.10], [49.90, 12.70], [49.00, 13.80],
-  [48.55, 13.80], [48.30, 13.00], [47.55, 13.00], [47.55, 12.20], [47.30, 10.40], [47.55, 9.70], [47.60, 8.50],
-  [47.55, 7.60], [48.00, 7.55], [48.58, 7.80], [49.02, 8.20], [49.10, 7.00], [49.15, 6.55], [49.45, 6.37], [49.80, 6.35], [50.15, 6.20],
-  [50.40, 6.30], [50.80, 6.05], [51.00, 5.90], [51.50, 5.98], [51.85, 6.05], [52.20, 7.00], [52.60, 7.10],
-  [53.20, 7.20], [53.35, 7.20], [53.55, 8.10], [53.90, 8.70], [54.20, 8.85], [54.50, 8.70],
+  [54.91, 8.66], [54.80, 8.90], [54.83, 9.43], [54.77, 9.75], [54.67, 9.97], [54.47, 9.90], [54.33, 10.17],
+  [54.40, 10.70], [54.37, 11.00], [54.44, 11.15], [54.10, 10.82], [53.96, 10.88], [53.92, 11.25], [53.98, 11.60],
+  [54.15, 11.80], [54.18, 12.10], [54.35, 12.40], [54.46, 12.60], [54.43, 13.00], [54.50, 13.20], [54.68, 13.40],
+  [54.55, 13.65], [54.30, 13.55], [54.15, 13.75], [53.95, 14.15], [53.92, 14.25], [53.50, 14.25], [53.20, 14.38],
+  [52.85, 14.40], [52.58, 14.65], [52.34, 14.55], [52.10, 14.68], [51.95, 14.72], [51.55, 14.72], [51.15, 14.99],
+  [50.90, 14.81], [50.85, 14.40], [50.90, 14.30], [50.75, 13.75], [50.50, 13.30], [50.43, 12.95], [50.30, 12.55],
+  [50.25, 12.10], [50.17, 12.15], [50.32, 11.95], [50.20, 11.85], [50.30, 11.45], [50.40, 11.20], [50.30, 12.10],
+  [50.00, 12.20], [49.70, 12.40], [49.50, 12.65], [49.31, 12.85], [49.05, 13.25], [48.80, 13.80], [48.57, 13.45],
+  [48.28, 13.00], [47.95, 12.80], [47.80, 13.00], [47.57, 13.10], [47.50, 12.90], [47.62, 12.20], [47.58, 11.50],
+  [47.45, 11.10], [47.40, 10.40], [47.55, 10.10], [47.55, 9.68], [47.67, 9.20], [47.65, 8.85], [47.78, 8.60],
+  [47.62, 8.22], [47.57, 7.60], [48.03, 7.58], [48.58, 7.80], [49.02, 8.20], [49.04, 7.95], [49.10, 7.30],
+  [49.10, 7.00], [49.15, 6.55], [49.46, 6.37], [49.81, 6.42], [50.00, 6.20], [50.35, 6.25], [50.77, 6.05],
+  [50.90, 5.98], [51.12, 6.00], [51.50, 5.98], [51.85, 6.05], [51.97, 6.77], [52.20, 7.00], [52.65, 7.05],
+  [53.05, 7.15], [53.30, 7.20], [53.35, 7.20], [53.62, 7.25], [53.70, 7.90], [53.52, 8.15], [53.55, 8.55],
+  [53.87, 8.70], [54.12, 8.85], [54.30, 8.62], [54.47, 8.85], [54.75, 8.70],
 ];
 const MAP_CITIES = [['Hamburg', 53.55, 9.99, 'l'], ['Berlin', 52.52, 13.40, 'r'], ['Köln', 50.94, 6.96, 'r'], ['Frankfurt', 50.11, 8.68, 'r'], ['München', 48.14, 11.58, 'r']];
 const SEASONS = [
@@ -170,31 +178,73 @@ const SEASONS = [
   { name: 'Sep–Dez', color: '#b87bff', test: m => m >= 8 },
 ];
 
+const LABEL_SIDE = { Hamburg: 'l', Ruhrgebiet: 'l', Mannheim: 'l', Karlsruhe: 'l', Saarland: 'l', Berlin: 'r', Frankfurt: 'r', 'München': 'r' };
+
 function mapSvg(fests, mapH, opts = {}) {
   const latMin = 47.1, latMax = 55.15, lngMin = 5.6, lngMax = 15.2;
   const k = Math.cos(51 * Math.PI / 180);
   const mapW = Math.round(mapH * ((lngMax - lngMin) * k) / (latMax - latMin));
-  const px = lng => ((lng - lngMin) / (lngMax - lngMin)) * mapW;
+  const M = 150; // Rand links/rechts für Beschriftungen
+  const svgW = mapW + 2 * M;
+  const px = lng => M + ((lng - lngMin) / (lngMax - lngMin)) * mapW;
   const py = lat => ((latMax - lat) / (latMax - latMin)) * mapH;
   const outline = GERMANY.map(([la, lo]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(' ');
-  const r = Math.round(mapH / 100);
+  const r = Math.max(6, Math.round(mapH / 120));
   const shown = opts.upTo == null ? fests : fests.filter(f => monthOf(f) <= opts.upTo);
-  const dot = (f, hl) => {
-    const s = SEASONS.find(s => s.test(monthOf(f)));
-    const x = px(f.lng).toFixed(1), y = py(f.lat).toFixed(1);
-    if (!hl) return `<circle cx="${x}" cy="${y}" r="${r}" fill="${s.color}" fill-opacity="0.82" stroke="#0a0606" stroke-width="1.6"/>`;
-    return `<circle cx="${x}" cy="${y}" r="${(r * 3.2).toFixed(1)}" fill="${s.color}" fill-opacity="0.25"/>`
-      + `<circle cx="${x}" cy="${y}" r="${(r * 1.7).toFixed(1)}" fill="${s.color}" stroke="#fff" stroke-width="3"/>`;
-  };
-  const dots = shown.filter(f => monthOf(f) !== opts.hl).map(f => dot(f, false)).join('')
-    + shown.filter(f => monthOf(f) === opts.hl).map(f => dot(f, true)).join('');
-  const labels = MAP_CITIES.map(([n, la, lo, side]) => {
-    const left = side === 'l';
-    return `<text x="${(px(lo) + (left ? -(r + 12) : r + 12)).toFixed(1)}" y="${(py(la) + 7).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}" font-family="'Share Tech Mono',monospace" font-size="${Math.round(mapH / 34)}" fill="#cfcfcf" stroke="#0a0606" stroke-width="5" paint-order="stroke">${n}</text>`;
+  const seasonColor = f => SEASONS.find(se => se.test(monthOf(f))).color;
+
+  // Punktraster (versetzt) im Landesumriss
+  const step = Math.round(mapH / 64);
+  let grid = '';
+  for (let y = step / 2, row = 0; y < mapH; y += step, row++) {
+    for (let x = M + (row % 2 ? step / 2 : 0); x < M + mapW; x += step) grid += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.8"/>`;
+  }
+
+  const normal = shown.filter(f => monthOf(f) !== opts.hl);
+  const hlList = shown.filter(f => monthOf(f) === opts.hl);
+  const pos = f => [px(f.lng).toFixed(1), py(f.lat).toFixed(1)];
+  const glow = normal.map(f => { const [x, y] = pos(f); return `<circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${seasonColor(f)}" fill-opacity="0.42"/>`; }).join('');
+  const cores = normal.map(f => { const [x, y] = pos(f); return `<circle cx="${x}" cy="${y}" r="${r}" fill="${seasonColor(f)}"/><circle cx="${x}" cy="${y}" r="${(r * 0.38).toFixed(1)}" fill="#fff" fill-opacity="0.9"/>`; }).join('');
+  const hlGlow = hlList.map(f => { const [x, y] = pos(f); return `<circle cx="${x}" cy="${y}" r="${(r * 4.6).toFixed(1)}" fill="${seasonColor(f)}" fill-opacity="0.55"/>`; }).join('');
+  const hlCores = hlList.map(f => {
+    const [x, y] = pos(f);
+    return `<circle cx="${x}" cy="${y}" r="${(r * 3.4).toFixed(1)}" fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity="0.85"/>`
+      + `<circle cx="${x}" cy="${y}" r="${(r * 1.7).toFixed(1)}" fill="${seasonColor(f)}" stroke="#fff" stroke-width="3"/>`;
   }).join('');
-  return `<svg width="${mapW}" height="${mapH}" viewBox="0 0 ${mapW} ${mapH}" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="${outline}" fill="rgba(255,255,255,0.05)" stroke="#ff2d00" stroke-opacity="0.55" stroke-width="2.5" stroke-linejoin="round"/>
-    ${labels}${dots}</svg>`;
+
+  // Hotspot-Beschriftungen (nur wenn gewünscht)
+  let labels = '';
+  if (opts.labels) {
+    const spots = hotspots(fests).filter(sp => sp.list.length >= 3).slice(0, 8).map(sp => {
+      const cx = sp.list.reduce((a, f) => a + px(f.lng), 0) / sp.list.length;
+      const cy = sp.list.reduce((a, f) => a + py(f.lat), 0) / sp.list.length;
+      return { ...sp, cx, cy, side: LABEL_SIDE[sp.label] || (cx < M + mapW * 0.45 ? 'l' : 'r'), ly: cy };
+    });
+    for (const side of ['l', 'r']) {
+      const grp = spots.filter(sp => sp.side === side).sort((a, b) => a.ly - b.ly);
+      for (let i = 1; i < grp.length; i++) if (grp[i].ly - grp[i - 1].ly < 40) grp[i].ly = grp[i - 1].ly + 40;
+    }
+    const fs1 = Math.round(mapH / 34);
+    labels = spots.map(sp => {
+      const lx = sp.side === 'l' ? M - 16 : M + mapW + 16;
+      const anchor = sp.side === 'l' ? 'end' : 'start';
+      return `<line x1="${sp.cx.toFixed(1)}" y1="${sp.cy.toFixed(1)}" x2="${lx + (sp.side === 'l' ? 8 : -8)}" y2="${(sp.ly - 8).toFixed(1)}" stroke="#fff" stroke-opacity="0.45" stroke-width="1.6"/>`
+        + `<text x="${lx}" y="${sp.ly.toFixed(1)}" text-anchor="${anchor}" font-family="'Rajdhani',sans-serif" font-weight="700" font-size="${fs1}" fill="#fff" stroke="#0a0606" stroke-width="5" paint-order="stroke">${esc(sp.label.toUpperCase())} <tspan fill="#ff9900" font-family="'Share Tech Mono',monospace">${sp.list.length}</tspan></text>`;
+    }).join('');
+  }
+
+  return `<svg width="${svgW}" height="${mapH}" viewBox="0 0 ${svgW} ${mapH}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+    <defs>
+      <clipPath id="de"><polygon points="${outline}"/></clipPath>
+      <linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c33" stop-opacity="0.16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.03"/></linearGradient>
+      <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${Math.round(r * 1.1)}"/></filter>
+      <filter id="blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <polygon points="${outline}" fill="none" stroke="#ff2d00" stroke-width="9" stroke-opacity="0.55" stroke-linejoin="round" filter="url(#blur2)"/>
+    <polygon points="${outline}" fill="url(#fillg)" stroke="#ff6a3d" stroke-width="2.4" stroke-linejoin="round"/>
+    <g clip-path="url(#de)" fill="#ffffff" fill-opacity="0.17">${grid}</g>
+    <g filter="url(#blur)">${glow}${hlGlow}</g>
+    ${labels}${cores}${hlCores}</svg>`;
 }
 
 // ─── Fonts, Logo ───
@@ -271,14 +321,6 @@ const EXTRA_CSS = reel => `
   .fact b { color:#ff9900; font-weight:400; }
   .legend { display:flex; gap:${reel ? 30 : 22}px; justify-content:center; font-family:'Share Tech Mono',monospace; font-size:${reel ? 28 : 22}px; color:#ccc; margin-top:${reel ? 26 : 14}px; }
   .legend i { display:inline-block; width:${reel ? 22 : 16}px; height:${reel ? 22 : 16}px; border-radius:50%; margin-right:8px; vertical-align:-2px; }
-  .cal { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px 18px; margin:0 auto; width:800px; }
-  .cm { border:2px solid rgba(255,45,0,0.0); border-radius:8px; padding:6px 6px 8px; }
-  .cm.cur { border-color:#ff9900; background:rgba(255,153,0,0.08); }
-  .cm-h { display:flex; justify-content:space-between; align-items:baseline; font-family:'Archivo Black',Impact,sans-serif; font-size:24px; color:#fff; padding:0 4px 6px; }
-  .cm-h b { font-family:'Share Tech Mono',monospace; font-weight:400; font-size:22px; color:#ff9900; }
-  .cg { display:grid; grid-template-columns:repeat(7, 1fr); gap:3px; }
-  .cd { display:block; aspect-ratio:1; border-radius:4px; }
-  .cd.e { background:transparent; }
   .hs { border:2px solid #ff2d00; border-radius:6px; background:rgba(255,45,0,0.06); padding:10px 20px 12px; }
   .hs-h { display:flex; align-items:baseline; gap:14px; }
   .hs-city { font-weight:800; font-size:34px; color:#ff9900; text-transform:uppercase; }
@@ -294,10 +336,10 @@ const EXTRA_CSS = reel => `
 function coverBody(st, reel, year) {
   return `<div class="center">
     <div class="fact" style="letter-spacing:6px;color:#ff9900;font-size:${reel ? 34 : 26}px">DIE JAHRESÜBERSICHT</div>
-    <div style="font-family:'Archivo Black',Impact,sans-serif;color:#fff;font-size:${reel ? 250 : 190}px;line-height:1;margin-top:${reel ? 10 : 4}px;text-shadow:0 0 30px rgba(255,45,0,0.35)">${year}</div>
+    <div style="font-family:'Archivo Black',Impact,sans-serif;color:#fff;font-size:${reel ? 150 : 120}px;line-height:1;margin-top:${reel ? 10 : 4}px;text-shadow:0 0 30px rgba(255,45,0,0.35)">${year}</div>
     <div style="width:140px;height:4px;background:#ff2d00;margin:${reel ? 40 : 24}px auto ${reel ? 34 : 20}px"></div>
-    <div class="big" style="font-size:${reel ? 200 : 150}px">${st.total}</div>
-    <div style="font-weight:800;font-size:${reel ? 62 : 48}px;color:#fff;text-transform:uppercase;margin-top:${reel ? 8 : 4}px">Festivals angekündigt</div>
+    <div class="big" style="font-size:${reel ? 120 : 96}px">${st.total}</div>
+    <div style="font-weight:800;font-size:${reel ? 50 : 40}px;color:#fff;text-transform:uppercase;margin-top:${reel ? 8 : 4}px">Festivals angekündigt</div>
     <div class="fact" style="margin-top:${reel ? 28 : 18}px">Vom ${esc(st.span)}<br>in ganz Deutschland</div>
     <div class="note" style="margin-top:${reel ? 50 : 30}px">Nur die <b>bisher bekannten Termine</b> —<br>im Laufe des Jahres kommen laufend neue dazu.</div>
   </div>`;
@@ -324,43 +366,22 @@ function statsBody(st, year, reel) {
   </div>`;
 }
 function mapBody(fests, reel) {
-  return `<div class="center">${mapSvg(fests, reel ? 1060 : 890)}
+  return `<div class="center">${mapSvg(fests, reel ? 860 : 780, { labels: true })}
     <div class="legend">${SEASONS.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>
   </div>`;
 }
-function calendarBody(fests, year, upTo) {
-  const counts = {};
-  fests.forEach(f => {
-    const a = new Date(f.date + 'T12:00:00Z'), b = new Date((f.endDate || f.date) + 'T12:00:00Z');
-    for (const d = new Date(a); d <= b; d.setUTCDate(d.getUTCDate() + 1)) {
-      const k = d.toISOString().slice(0, 10);
-      counts[k] = (counts[k] || 0) + 1;
-    }
-  });
-  const color = n => (n >= 4 ? '#ffd23f' : n === 3 ? '#ff9900' : n === 2 ? '#ff6a00' : n === 1 ? '#ff2d00' : null);
-  const perMonth = Array(12).fill(0);
-  fests.forEach(f => perMonth[monthOf(f)]++);
-  const blocks = Array.from({ length: 12 }, (_, m) => {
-    const first = new Date(Date.UTC(year, m, 1));
-    const offset = (first.getUTCDay() + 6) % 7;
-    const days = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
-    const shown = upTo == null || m <= upTo;
-    const cur = upTo != null && m === upTo;
-    let cells = '';
-    for (let i = 0; i < 42; i++) {
-      const day = i - offset + 1;
-      if (day < 1 || day > days) { cells += '<i class="cd e"></i>'; continue; }
-      const key = year + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-      const c = shown ? color(counts[key] || 0) : null;
-      const wk = i % 7 >= 5;
-      cells += c ? `<i class="cd" style="background:${c};box-shadow:0 0 8px ${c}99"></i>` : `<i class="cd" style="background:rgba(255,255,255,${wk ? 0.10 : 0.05})"></i>`;
-    }
-    return `<div class="cm${cur ? ' cur' : ''}"><div class="cm-h"><span>${MONTH_ABBR[m].toUpperCase()}</span><b>${shown ? perMonth[m] : ''}</b></div><div class="cg">${cells}</div></div>`;
-  }).join('');
-  const lg = [['#ff2d00', '1'], ['#ff6a00', '2'], ['#ff9900', '3'], ['#ffd23f', '4+']];
+function mapAnimBody(fests, m) {
+  const ticker = m == null
+    ? `<div class="big" style="font-size:84px">${fests.length}</div><div class="fact">Festivals · Januar bis Dezember</div>`
+    : (() => {
+        const n = fests.filter(f => monthOf(f) === m).length;
+        const cum = fests.filter(f => monthOf(f) <= m).length;
+        return `<div class="big" style="font-size:84px">${MONTHS[m].toUpperCase()}</div><div class="fact"><b>+${n}</b> neu · ${cum} bisher</div>`;
+      })();
   return `<div class="center">
-    <div class="cal">${blocks}</div>
-    <div class="legend" style="gap:18px;align-items:center">Festivals am selben Tag: ${lg.map(([c, t]) => `<span><i style="background:${c};border-radius:4px"></i>${t}</span>`).join('')}</div>
+    ${mapSvg(fests, 860, m == null ? { labels: true } : { upTo: m, hl: m })}
+    <div class="legend">${SEASONS.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>
+    <div style="height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin-top:10px">${ticker}</div>
   </div>`;
 }
 function listBody(group, year) {
@@ -454,16 +475,16 @@ async function main() {
     render(chrome, frame({ mode: 'reel', h: H_REEL, title, subtitle, body, logoW }), f, H_REEL);
     return f;
   };
-  const calTitle = `FESTIVAL<span class="accent">KALENDER</span> ${year}`;
+  const calTitle = `DEUTSCHLAND <span class="accent">${year}</span>`;
   const segs = [];
   let t = 0;
   segs.push({ file: reelRender('cover', '', '', coverBody(st, true, year), 400), s: t, e: (t += COVER_S) });
   segs.push({ file: reelRender('stats', `${year} IN <span class="accent">ZAHLEN</span>`, 'FESTIVALS PRO MONAT', statsBody(st, year, true)), s: t, e: (t += STATS_S) });
   for (let m = 0; m < 12; m++) {
     if (!st.perMonth[m]) continue;
-    segs.push({ file: reelRender(`cal_${m}`, calTitle, `${MONTHS[m].toUpperCase()} · +${st.perMonth[m]}`, calendarBody(fests, year, m)), s: t, e: (t += MONTH_S) });
+    segs.push({ file: reelRender(`map_${m}`, calTitle, 'SO FÜLLT SICH DER KALENDER', mapAnimBody(fests, m)), s: t, e: (t += MONTH_S) });
   }
-  segs.push({ file: reelRender('cal_final', calTitle, `ALLE ${st.total} FESTIVALS AUF EINEN BLICK`, calendarBody(fests, year, null)), s: t, e: (t += HOLD_S) });
+  segs.push({ file: reelRender('map_final', calTitle, 'ALLE FESTIVALS AUF DER KARTE', mapAnimBody(fests, null)), s: t, e: (t += HOLD_S) });
   const total = Math.round(t * 100) / 100;
   const outVideo = path.join(outDir, `${year}_teaser_reel.mp4`);
   const inputs = ['-stream_loop', '-1', '-i', path.join(ROOT, 'bg.mp4')];
