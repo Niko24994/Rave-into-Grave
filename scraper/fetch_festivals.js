@@ -196,6 +196,10 @@ const NO_WEBSITE_YET = new Set([
 // Quelle fuer ein echtes Datum ergeben haben. Exakter nameKey()+date-Schluessel,
 // damit ein spaeteres, echtes Datum (anderer Tag) nicht ebenfalls blockiert wird.
 const KNOWN_FALSE_POSITIVES = new Set([
+  // Auto-Funde 22.-25.12.2026: Rollover ohne verlässliche Quelle (Future Beatzz Jan, Affenkäfig Jan, Third Eye 2027 noch nicht angekündigt)
+  'futurebeatzzfestival20272027-01-02',
+  'affenkfigfestival20272027-01-03',
+  'thirdeyefestival20272027-06-27',
   // Auto-Funde Nov/Dez 2026: Rollover-Fehltermine (z.B. Deichbrand im Dezember), Auf'm Rave bewusst nicht gelistet
   'deichbrand20262026-11-30',
   'openbeatz20262026-12-03',

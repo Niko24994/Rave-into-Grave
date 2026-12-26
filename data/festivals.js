@@ -2759,35 +2759,22 @@ const festivals = [
     "anfahrt": "Adresse: Schanzenstraße 6-20, Gebäude 3.12, Köln (Carlswerk Victoria). Der Veranstalter empfiehlt ausdrücklich die Anreise mit der Bahn oder Fahrgemeinschaften, da die Parkmöglichkeiten vor Ort begrenzt sind."
   },
   {
-    "name": "FUTURE BEATZZ FESTIVAL 2027",
-    "date": "2027-01-02",
-    "dateDisplay": "2. Januar 2027",
-    "location": "Nordstrand Cospudener See, Leipzig",
+    "name": "CULTURE RAVE WINTER EDITION 2027",
+    "date": "2027-01-05",
+    "dateDisplay": "5. Januar 2027",
+    "location": "Kurhaus, Baden-Baden",
     "genre": [
-      "Techno",
-      "Electronic",
-      "Hard Techno"
-    ],
-    "url": "https://www.leipzig-beatzz.de/",
-    "soldOut": false,
-    "description": "Electronic Festival an der Hacienda Cospuden bei Leipzig — Techno und Hard Techno am Wasser.",
-    "lat": 51.2859671,
-    "lng": 12.3461028
-  },
-  {
-    "name": "AFFENKÄFIG FESTIVAL 2027",
-    "date": "2027-01-03",
-    "dateDisplay": "3. Januar 2027",
-    "location": "Mendig, Rheinland-Pfalz",
-    "genre": [
+      "House",
       "Techno",
       "Electronic"
     ],
-    "url": "https://www.affenkaefig-festival.de",
+    "url": "https://www.culturerave.de/",
     "soldOut": false,
-    "description": "Elektronisches Musikfestival — 2027 war ausverkauft, Vorverkauf für 2027 hat bereits begonnen.",
-    "lat": 50.3720933,
-    "lng": 7.2812427
+    "description": "Die Winter Edition von Culture Rave im historischen Kurhaus Baden-Baden — mit Alle Farben als Headliner.",
+    "lat": 48.7613,
+    "lng": 8.242,
+    "about": "Culture Rave spielt im Sommer draußen und im Winter drinnen — die Winter Edition findet am Dienstag, 5. Januar 2027, im historischen Kurhaus Baden-Baden statt. Einlass ist ab 18 Uhr, die Late Night läuft bis 4 Uhr morgens. Als Headliner steht Alle Farben auf dem Programm, dazu kommen Jasmin Blust, Lumes, Mr Bocxx, Merissa Mahilaa, Niklas Beuscher und Sax Rob. Musikalisch geht es um House, Melodic Techno und Afrohouse. Der Zutritt ist ab 18 Jahren mit gültigem Lichtbildausweis möglich — ohne Ausweis kein Einlass, auch nicht mit Ticket. Es ist eine reine Indoor-Veranstaltung ohne Camping; kleine Handtaschen sind erlaubt, große Taschen und Rucksäcke nicht, im Kurhaus gibt es eine bewachte Garderobe. Die Tickets werden in Phasen verkauft: Super Early Bird und Early Bird sind ausverkauft, zuletzt lag Phase 1 bei 34,99 €, die weiteren Phasen sind mit 39,99 € und 49,99 € (jeweils zzgl. Vorverkaufsgebühr) angekündigt.",
+    "anfahrt": "Adresse: Kurhaus Baden-Baden, Kaiserallee 1, 76530 Baden-Baden. Mit dem Auto stehen drei Parkmöglichkeiten zur Wahl: die Tiefgarage Kurhaus direkt am Veranstaltungsort, das City-Parkhaus (Lichtentaler Str. 37, 410 Stellplätze) und die Kongresshausgarage (Augustaplatz 3, wenige Minuten zu Fuß). Der Veranstalter empfiehlt, früh anzureisen. Mit dem ÖPNV fährt vom Bahnhof Baden-Baden ein Bus bis zur Haltestelle „Kurhaus / Berthold Platz“. Shuttle und Camping gibt es nicht."
   },
   {
     "name": "BETWEEN THE SEAS WINTER TECHNO FESTIVAL 2027",
@@ -2825,6 +2812,22 @@ const festivals = [
     "anfahrt": "Adresse: Kulturzentrum Johanniskirche, Johannisplatz 6/8, 02708 Löbau. Löbau ist laut Veranstalter gut mit Bus und Bahn im Nahverkehr erreichbar; die Kirche liegt in der Innenstadt. Mit dem Auto aus Richtung Bautzen über die B6 nach Löbau, dann über Weißenberger Straße/Poststraße zum Promenadenring und zum Nikolaiplatz — von dort sind es ca. 100 Meter. Der öffentliche Parkplatz am Nikolaiplatz ist kostenfrei (werktags ab 18 Uhr, samstags ab 14 Uhr, sonntags ganztägig); ein Behindertenparkplatz liegt direkt vor dem Gebäude am Johannisplatz."
   },
   {
+    "name": "EMPIRE OF GOA 2027",
+    "date": "2027-01-16",
+    "dateDisplay": "16. Januar 2027",
+    "location": "Docks, Hamburg",
+    "genre": [
+      "Psytrance"
+    ],
+    "url": "https://psy-spirits.de/events/empire-of-goa-2027/",
+    "soldOut": false,
+    "description": "Goa- und Psytrance-Nacht auf zwei Floors im Hamburger Docks auf der Reeperbahn.",
+    "lat": 53.549278,
+    "lng": 9.96462,
+    "about": "Empire of Goa ist eine Psytrance-Nacht von Psy-Spirits / MF-Events Nord im Hamburger Docks auf St. Pauli. Am Samstag, 16. Januar 2027, geht es ab 22 Uhr auf zwei Floors bis in den Sonntagmorgen. Angekündigt sind unter anderem Captain Hook (Iboga Records, Israel), Becker (Brasilien), No Face (Sacred Technology Records, Israel), Astralica, Onero, Zara und Just in Trance — weitere Acts folgen laut Veranstalter. Der Club bietet rund 1.500 m² Fläche, dazu gibt es Visuals und Projektionen, UV-Shops und Bodypainting. Tickets laufen über Eventim Light, einen Preis nennt der Veranstalter auf den Eventseiten nicht. Für Psy-Spirits-Veranstaltungen gilt allgemein Einlass ab 18 Jahren mit gültigem Ausweis.",
+    "anfahrt": "Adresse: Docks, Spielbudenplatz 19, 20359 Hamburg (St. Pauli, direkt an der Reeperbahn). Am besten mit der U-Bahn U3 bis „St. Pauli“ (zusätzlich die Buslinien 16 und 112) oder mit der S-Bahn (S1, S3) bis „Reeperbahn“, von dort etwa 10 Minuten zu Fuß. Ein eigenes Parkhaus gibt es nicht, Parkplätze auf St. Pauli sind knapp — das Docks bittet darum, öffentliche Verkehrsmittel zu nutzen."
+  },
+  {
     "name": "HEXON FESTIVAL 2027",
     "date": "2027-01-30",
     "dateDisplay": "30. Januar 2027",
@@ -2857,6 +2860,22 @@ const festivals = [
     "lng": 8.6990189,
     "about": "Der QuartierRave ist der Winter-Ableger des Buchbusch Festivals: Der Buchbusch Festival e.V. holt gemeinsam mit dem TurmQuartier Pforzheim das Techno-Gefühl der Sommer-Open-Airs in die Innenstadt. Am 30. Januar 2027 wird von 19:00 bis 4:00 Uhr getanzt; der Eintritt ist ab 18 Jahren mit Ausweis. Laut Ticketshop sind I AM WOLV, Joris Turenhout, Klaudia Gawlas, Paal12 und VE/RA gebucht, weitere Acts sollen folgen. Es gibt nur einen einheitlichen Ticketpreis (35 Euro), limitiert und nach dem Prinzip „first come, first served“.",
     "anfahrt": "Adresse: TurmQuartier, Poststraße 3, 75172 Pforzheim. Das TurmQuartier liegt rund 500 Meter bzw. ca. 5 Minuten zu Fuß vom Hauptbahnhof Pforzheim entfernt; die Bushaltestellen Hauptbahnhof und Leopoldplatz/Leopoldstraße sind ebenfalls etwa fünf Gehminuten entfernt. Mit dem Auto aus Richtung Karlsruhe über die A8, Ausfahrt Pforzheim-West, dann auf der B10 Richtung Zentrum (aus Richtung Stuttgart Ausfahrt Pforzheim-Ost); Ziel ist das Sparkassen-Parkhaus, Luisenstraße 4, mit ca. 230 Plätzen und rund um die Uhr geöffnet (Gebühren vorab prüfen)."
+  },
+  {
+    "name": "SPIRIT OF GOA 2027 – THE LAST DANCE",
+    "date": "2027-01-30",
+    "dateDisplay": "30. Januar 2027",
+    "location": "Docks & Prinzenbar, Hamburg",
+    "genre": [
+      "Psytrance"
+    ],
+    "url": "https://www.goabase.net/party/spirit-of-goa-2027-the-last-dance/118279",
+    "soldOut": false,
+    "description": "Das letzte Spirit of Goa im Hamburger Docks — zwei Floors, Laser und UV-Deko die ganze Nacht.",
+    "lat": 53.549278,
+    "lng": 9.96462,
+    "about": "Mit „The Last Dance“ feiert Spirit of Goa am Samstag, 30. Januar 2027, ab 22 Uhr (Ende Sonntag gegen 8 Uhr) das letzte Mal im Docks & Prinzenbar auf der Hamburger Reeperbahn — laut Veranstalter AudioPlay Events verlässt das Docks nach 38 Jahren seinen Standort am Spielbudenplatz. Auf zwei Floors treten unter anderem Blastoyz (Israel), Querox, Symphonix, Hatikwa, Cloud7, Dropnik, Allegra Leeroy, Dlusion, Benni Moon, Plus One und DJane Kimie auf. Dazu gibt es eine Lasershow in voller Farbe und UV-Deko. Einlass ist ab 18 Jahren, ausdrücklich ohne Ausnahmen. Der Vorverkauf läuft über ticket-planet.com, eine Abendkasse öffnet ab 22 Uhr; einen Preis nennt der Veranstalter nicht. Hinweis: Die Angaben stammen vom Veranstalter über Goabase und Shamanz, die Docks-Seite selbst listet das Event noch nicht.",
+    "anfahrt": "Adresse: Docks & Prinzenbar, Spielbudenplatz 19, 20359 Hamburg (St. Pauli, direkt an der Reeperbahn). Am besten mit der U-Bahn U3 bis „St. Pauli“ (zusätzlich die Buslinien 16 und 112) oder mit der S-Bahn (S1, S3) bis „Reeperbahn“, von dort etwa 10 Minuten zu Fuß. Ein eigenes Parkhaus gibt es nicht, Parkplätze auf St. Pauli sind knapp — das Docks bittet darum, öffentliche Verkehrsmittel zu nutzen."
   },
   {
     "name": "INTACT EXPANDA 2027",
@@ -3525,21 +3544,6 @@ const festivals = [
     "lng": 10.9185573,
     "about": "Das Unique OpenAir findet in einer der spektakulärsten Open-Air-Kulissen Mitteldeutschlands statt: an der Rappbodetalsperre im Harz, vor der höchsten Staumauer Deutschlands. Am 26. Juni 2027 spielen über 30 Artists auf drei Stages Techno und House, getanzt wird bis in den frühen Morgen. Das Festival ist ab 18 Jahren; einen klassischen Campingplatz gibt es nicht, für Wohnmobile standen zuletzt begrenzte Stellplätze am Rand des Parkplatzes bereit. Preise, Line-up und weitere Details für 2027 sind noch nicht veröffentlicht.",
     "anfahrt": "Adresse: Rappbodetalsperre bei Wendefurth (Harz). Mit dem Auto gibt es Parkplätze direkt am Gelände (zuletzt 3,50 Euro, vor Verlassen des Parkplatzes zu zahlen). Mit der Bahn bis Wernigerode, von dort fährt ein Festival-Shuttle (zuletzt ab Hauptbahnhof bzw. Anger Wernigerode, ca. 10 Euro pro Strecke, im Bus zahlbar) direkt zum Gelände. Alternativ aus Blankenburg mit Linie 263 bis „Wendefurth Oberbecken“ und weiter mit Linie 260 Richtung Rappbodetalsperre. Shuttle-Zeiten und Preise für 2027 bitte vorab auf der Festivalseite prüfen."
-  },
-  {
-    "name": "THIRD EYE FESTIVAL 2027",
-    "date": "2027-06-27",
-    "dateDisplay": "27. Juni 2027",
-    "location": "Oakyard Grounds, Wilhelmsburg (Vorpommern)",
-    "genre": [
-      "Techno",
-      "Experimental"
-    ],
-    "url": "https://www.thirdeyefestival.de/",
-    "soldOut": false,
-    "description": "Psychedelic Techno Gathering im Wald bei Berlin — DJ Nobu, Erika, Cio D'Or und Decoder über vier Tage im Underground-Kosmos.",
-    "lat": 53.6252409,
-    "lng": 13.8374395
   },
   {
     "name": "HEIDEWITZKA FESTIVAL 2027",
