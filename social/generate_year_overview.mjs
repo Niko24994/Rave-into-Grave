@@ -379,7 +379,7 @@ function mapAnimBody(fests, m) {
         return `<div class="big" style="font-size:84px">${MONTHS[m].toUpperCase()}</div><div class="fact"><b>+${n}</b> neu · ${cum} bisher</div>`;
       })();
   return `<div class="center">
-    ${mapSvg(fests, 860, m == null ? { labels: true } : { upTo: m, hl: m })}
+    ${mapSvg(fests, 860, m == null ? {} : { upTo: m, hl: m })}
     <div class="legend">${SEASONS.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>
     <div style="height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin-top:10px">${ticker}</div>
   </div>`;
@@ -469,7 +469,7 @@ async function main() {
   if (truncs.length) console.warn('⚠️  Abgeschnittene Texte (bitte kürzen):\n  - ' + truncs.join('\n  - '));
 
   // Teaser-Reel: Cover, Zahlen, Karte (Monat für Monat aufgebaut)
-  const COVER_S = 4, STATS_S = 4.5, MONTH_S = 0.45, HOLD_S = 2.5;
+  const COVER_S = 4, STATS_S = 4.5, MONTH_S = 0.8, HOLD_S = 2.5;
   const reelRender = (name, title, subtitle, body, logoW) => {
     const f = path.join(WORK_DIR, `year_reel_${name}.png`);
     render(chrome, frame({ mode: 'reel', h: H_REEL, title, subtitle, body, logoW }), f, H_REEL);
