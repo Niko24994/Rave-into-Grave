@@ -219,9 +219,9 @@ const logoSvg = (width) => `<svg class="wordmark-logo" style="width:${width}px" 
 // ─── Seitenrahmen ───
 // mode 'slide': Hintergrundbild + Overlay, kleine Fußzeile mit Seitenzahl
 // mode 'reel' : transparent (Overlay über bg.mp4), große Fußzeile
-function frame({ mode, h, title, subtitle, body, bgUrl, pageLabel }) {
+function frame({ mode, h, title, subtitle, body, bgUrl, pageLabel, logoW: logoOverride }) {
   const reel = mode === 'reel';
-  const logoW = reel ? 330 : 190;
+  const logoW = logoOverride || (reel ? 330 : 190);
   const titleSize = reel ? 76 : 56;
   const headPad = reel ? 130 : 56;
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -244,7 +244,7 @@ function frame({ mode, h, title, subtitle, body, bgUrl, pageLabel }) {
   </style></head><body>
     ${reel ? '<div class="overlay"></div>' : '<div class="overlay"></div>'}
     <div class="wrap">
-      <div class="header">${logoSvg(logoW)}<div class="title">${title}</div>${subtitle ? `<div class="subtitle">${subtitle}</div>` : ''}</div>
+      <div class="header">${logoSvg(logoW)}${title ? `<div class="title">${title}</div>` : ''}${subtitle ? `<div class="subtitle">${subtitle}</div>` : ''}</div>
       <div class="body">${body}</div>
       <div class="footer">mehr auf raveintograve.de${pageLabel ? `<span class="pg">${pageLabel}</span>` : ''}</div>
     </div>
@@ -271,6 +271,14 @@ const EXTRA_CSS = reel => `
   .fact b { color:#ff9900; font-weight:400; }
   .legend { display:flex; gap:${reel ? 30 : 22}px; justify-content:center; font-family:'Share Tech Mono',monospace; font-size:${reel ? 28 : 22}px; color:#ccc; margin-top:${reel ? 26 : 14}px; }
   .legend i { display:inline-block; width:${reel ? 22 : 16}px; height:${reel ? 22 : 16}px; border-radius:50%; margin-right:8px; vertical-align:-2px; }
+  .cal { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px 18px; margin:0 auto; width:800px; }
+  .cm { border:2px solid rgba(255,45,0,0.0); border-radius:8px; padding:6px 6px 8px; }
+  .cm.cur { border-color:#ff9900; background:rgba(255,153,0,0.08); }
+  .cm-h { display:flex; justify-content:space-between; align-items:baseline; font-family:'Archivo Black',Impact,sans-serif; font-size:24px; color:#fff; padding:0 4px 6px; }
+  .cm-h b { font-family:'Share Tech Mono',monospace; font-weight:400; font-size:22px; color:#ff9900; }
+  .cg { display:grid; grid-template-columns:repeat(7, 1fr); gap:3px; }
+  .cd { display:block; aspect-ratio:1; border-radius:4px; }
+  .cd.e { background:transparent; }
   .hs { border:2px solid #ff2d00; border-radius:6px; background:rgba(255,45,0,0.06); padding:10px 20px 12px; }
   .hs-h { display:flex; align-items:baseline; gap:14px; }
   .hs-city { font-weight:800; font-size:34px; color:#ff9900; text-transform:uppercase; }
@@ -283,12 +291,15 @@ const EXTRA_CSS = reel => `
 `;
 
 // ─── Seiten-Inhalte ───
-function coverBody(st, reel) {
+function coverBody(st, reel, year) {
   return `<div class="center">
-    <div class="big" style="font-size:${reel ? 230 : 190}px">${st.total}</div>
-    <div style="font-weight:800;font-size:${reel ? 64 : 50}px;color:#fff;text-transform:uppercase;margin-top:${reel ? 10 : 4}px">Festivals angekündigt</div>
-    <div class="fact" style="margin-top:${reel ? 34 : 22}px">Vom ${esc(st.span)}<br>in ganz Deutschland</div>
-    <div class="note" style="margin-top:${reel ? 56 : 34}px">Nur die <b>bisher bekannten Termine</b> —<br>im Laufe des Jahres kommen laufend neue dazu.</div>
+    <div class="fact" style="letter-spacing:6px;color:#ff9900;font-size:${reel ? 34 : 26}px">DIE JAHRESÜBERSICHT</div>
+    <div style="font-family:'Archivo Black',Impact,sans-serif;color:#fff;font-size:${reel ? 250 : 190}px;line-height:1;margin-top:${reel ? 10 : 4}px;text-shadow:0 0 30px rgba(255,45,0,0.35)">${year}</div>
+    <div style="width:140px;height:4px;background:#ff2d00;margin:${reel ? 40 : 24}px auto ${reel ? 34 : 20}px"></div>
+    <div class="big" style="font-size:${reel ? 200 : 150}px">${st.total}</div>
+    <div style="font-weight:800;font-size:${reel ? 62 : 48}px;color:#fff;text-transform:uppercase;margin-top:${reel ? 8 : 4}px">Festivals angekündigt</div>
+    <div class="fact" style="margin-top:${reel ? 28 : 18}px">Vom ${esc(st.span)}<br>in ganz Deutschland</div>
+    <div class="note" style="margin-top:${reel ? 50 : 30}px">Nur die <b>bisher bekannten Termine</b> —<br>im Laufe des Jahres kommen laufend neue dazu.</div>
   </div>`;
 }
 function statsBody(st, year, reel) {
@@ -317,18 +328,39 @@ function mapBody(fests, reel) {
     <div class="legend">${SEASONS.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>
   </div>`;
 }
-function mapAnimBody(fests, m) {
-  const ticker = m == null
-    ? `<div class="big" style="font-size:84px">${fests.length}</div><div class="fact">Festivals · Januar bis Dezember</div>`
-    : (() => {
-        const n = fests.filter(f => monthOf(f) === m).length;
-        const cum = fests.filter(f => monthOf(f) <= m).length;
-        return `<div class="big" style="font-size:84px">${MONTHS[m].toUpperCase()}</div><div class="fact"><b>+${n}</b> neu · ${cum} bisher</div>`;
-      })();
+function calendarBody(fests, year, upTo) {
+  const counts = {};
+  fests.forEach(f => {
+    const a = new Date(f.date + 'T12:00:00Z'), b = new Date((f.endDate || f.date) + 'T12:00:00Z');
+    for (const d = new Date(a); d <= b; d.setUTCDate(d.getUTCDate() + 1)) {
+      const k = d.toISOString().slice(0, 10);
+      counts[k] = (counts[k] || 0) + 1;
+    }
+  });
+  const color = n => (n >= 4 ? '#ffd23f' : n === 3 ? '#ff9900' : n === 2 ? '#ff6a00' : n === 1 ? '#ff2d00' : null);
+  const perMonth = Array(12).fill(0);
+  fests.forEach(f => perMonth[monthOf(f)]++);
+  const blocks = Array.from({ length: 12 }, (_, m) => {
+    const first = new Date(Date.UTC(year, m, 1));
+    const offset = (first.getUTCDay() + 6) % 7;
+    const days = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+    const shown = upTo == null || m <= upTo;
+    const cur = upTo != null && m === upTo;
+    let cells = '';
+    for (let i = 0; i < 42; i++) {
+      const day = i - offset + 1;
+      if (day < 1 || day > days) { cells += '<i class="cd e"></i>'; continue; }
+      const key = year + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+      const c = shown ? color(counts[key] || 0) : null;
+      const wk = i % 7 >= 5;
+      cells += c ? `<i class="cd" style="background:${c};box-shadow:0 0 8px ${c}99"></i>` : `<i class="cd" style="background:rgba(255,255,255,${wk ? 0.10 : 0.05})"></i>`;
+    }
+    return `<div class="cm${cur ? ' cur' : ''}"><div class="cm-h"><span>${MONTH_ABBR[m].toUpperCase()}</span><b>${shown ? perMonth[m] : ''}</b></div><div class="cg">${cells}</div></div>`;
+  }).join('');
+  const lg = [['#ff2d00', '1'], ['#ff6a00', '2'], ['#ff9900', '3'], ['#ffd23f', '4+']];
   return `<div class="center">
-    <div style="height:175px;display:flex;flex-direction:column;justify-content:center;align-items:center">${ticker}</div>
-    ${mapSvg(fests, 930, { upTo: m == null ? null : m, hl: m == null ? -1 : m })}
-    <div class="legend">${SEASONS.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>
+    <div class="cal">${blocks}</div>
+    <div class="legend" style="gap:18px;align-items:center">Festivals am selben Tag: ${lg.map(([c, t]) => `<span><i style="background:${c};border-radius:4px"></i>${t}</span>`).join('')}</div>
   </div>`;
 }
 function listBody(group, year) {
@@ -392,7 +424,7 @@ async function main() {
   const groups = Array.from({ length: listPages }, (_, i) => fests.slice(i * per, (i + 1) * per)).filter(g => g.length);
 
   const slides = [];
-  slides.push({ title: `FESTIVALS <span class="accent">${year}</span>`, subtitle: 'DIE JAHRESÜBERSICHT', body: coverBody(st, false) });
+  slides.push({ title: '', subtitle: '', body: coverBody(st, false, year), logoW: 260 });
   slides.push({ title: `${year} IN <span class="accent">ZAHLEN</span>`, subtitle: 'FESTIVALS PRO MONAT', body: statsBody(st, year, false) });
   groups.forEach((g, i) => {
     const m1 = monthOf(g[0]), m2 = monthOf(g[g.length - 1]);
@@ -408,7 +440,7 @@ async function main() {
   // Karussell
   const truncs = [];
   slides.forEach((s, i) => {
-    const html = frame({ mode: 'slide', h: H_SLIDE, title: s.title, subtitle: s.subtitle, body: s.body, bgUrl, pageLabel: `${i + 1}/${slides.length}` });
+    const html = frame({ mode: 'slide', h: H_SLIDE, title: s.title, subtitle: s.subtitle, body: s.body, logoW: s.logoW, bgUrl, pageLabel: `${i + 1}/${slides.length}` });
     if (s.list) truncs.push(...render(chrome, html, null, H_SLIDE, true));
     render(chrome, html, path.join(outDir, `slide_${String(i + 1).padStart(2, '0')}.png`), H_SLIDE);
     console.log(`Slide ${i + 1}/${slides.length} gerendert`);
@@ -416,22 +448,22 @@ async function main() {
   if (truncs.length) console.warn('⚠️  Abgeschnittene Texte (bitte kürzen):\n  - ' + truncs.join('\n  - '));
 
   // Teaser-Reel: Cover, Zahlen, Karte (Monat für Monat aufgebaut)
-  const COVER_S = 4, STATS_S = 4.5, MONTH_S = 0.5, HOLD_S = 2;
-  const reelRender = (name, title, subtitle, body) => {
+  const COVER_S = 4, STATS_S = 4.5, MONTH_S = 0.45, HOLD_S = 2.5;
+  const reelRender = (name, title, subtitle, body, logoW) => {
     const f = path.join(WORK_DIR, `year_reel_${name}.png`);
-    render(chrome, frame({ mode: 'reel', h: H_REEL, title, subtitle, body }), f, H_REEL);
+    render(chrome, frame({ mode: 'reel', h: H_REEL, title, subtitle, body, logoW }), f, H_REEL);
     return f;
   };
-  const mapTitle = `DEUTSCHLAND <span class="accent">${year}</span>`;
+  const calTitle = `FESTIVAL<span class="accent">KALENDER</span> ${year}`;
   const segs = [];
   let t = 0;
-  segs.push({ file: reelRender('cover', `FESTIVALS <span class="accent">${year}</span>`, 'DIE JAHRESÜBERSICHT', coverBody(st, true)), s: t, e: (t += COVER_S) });
+  segs.push({ file: reelRender('cover', '', '', coverBody(st, true, year), 400), s: t, e: (t += COVER_S) });
   segs.push({ file: reelRender('stats', `${year} IN <span class="accent">ZAHLEN</span>`, 'FESTIVALS PRO MONAT', statsBody(st, year, true)), s: t, e: (t += STATS_S) });
   for (let m = 0; m < 12; m++) {
     if (!st.perMonth[m]) continue;
-    segs.push({ file: reelRender(`map_${m}`, mapTitle, 'SO FÜLLT SICH DER KALENDER', mapAnimBody(fests, m)), s: t, e: (t += MONTH_S) });
+    segs.push({ file: reelRender(`cal_${m}`, calTitle, `${MONTHS[m].toUpperCase()} · +${st.perMonth[m]}`, calendarBody(fests, year, m)), s: t, e: (t += MONTH_S) });
   }
-  segs.push({ file: reelRender('map_final', mapTitle, 'ALLE FESTIVALS AUF DER KARTE', mapAnimBody(fests, null)), s: t, e: (t += HOLD_S) });
+  segs.push({ file: reelRender('cal_final', calTitle, `ALLE ${st.total} FESTIVALS AUF EINEN BLICK`, calendarBody(fests, year, null)), s: t, e: (t += HOLD_S) });
   const total = Math.round(t * 100) / 100;
   const outVideo = path.join(outDir, `${year}_teaser_reel.mp4`);
   const inputs = ['-stream_loop', '-1', '-i', path.join(ROOT, 'bg.mp4')];
