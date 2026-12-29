@@ -121,8 +121,8 @@ function detectBeat(file, from) {
 const track = musicFile ? path.join(SOUNDS, musicFile) : null;
 const beat = track ? detectBeat(track, musicFrom) : { bpm: 140, period: 60 / 140, offset: 0 };
 const onBeat = t => beat.offset + Math.round((t - beat.offset) / beat.period) * beat.period;
-const tCut = onBeat(2.6) * 0.52;            // Frage → Zahl
-const tHook = onBeat(2.6) + beat.period;    // Zahl steht einen Schlag länger
+const tCut = onBeat(2.6) * 0.52 + beat.period;     // Frage steht einen Schlag länger
+const tHook = onBeat(2.6) + 2 * beat.period;       // Zahl ebenfalls (s. oben)
 // Einschlagzeiten: jedes Festival 0,22 s, jeder Monat mindestens 1 s
 const times = [];
 let cursor = tHook;
