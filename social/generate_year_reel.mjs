@@ -121,7 +121,8 @@ function detectBeat(file, from) {
 const track = musicFile ? path.join(SOUNDS, musicFile) : null;
 const beat = track ? detectBeat(track, musicFrom) : { bpm: 140, period: 60 / 140, offset: 0 };
 const onBeat = t => beat.offset + Math.round((t - beat.offset) / beat.period) * beat.period;
-const tHook = onBeat(2.6);
+const tCut = onBeat(2.6) * 0.52;            // Frage → Zahl
+const tHook = onBeat(2.6) + beat.period;    // Zahl steht einen Schlag länger
 // Einschlagzeiten: jedes Festival 0,22 s, jeder Monat mindestens 1 s
 const times = [];
 let cursor = tHook;
@@ -182,7 +183,7 @@ function buildMix() {
 
 // ─── Szene (läuft im Browser) ───
 function scene(cfg) {
-  const { fests, GERMANY, year, beat, times, tHook, tDrop, tLoop, logo, total, stand } = cfg;
+  const { fests, GERMANY, year, beat, times, tCut, tHook, tDrop, tLoop, logo, total, stand } = cfg;
   const W = 1080, H = 1920, N = fests.length;
   const cv = document.getElementById('c');
   const g = cv.getContext('2d');
@@ -286,7 +287,7 @@ function scene(cfg) {
     g.fillStyle = 'rgba(6,4,4,0.45)';
     g.fillRect(0, 0, W, H);
 
-    const half = tHook * 0.52;
+    const half = tCut;
     if (t < half) {
       const s = 1 + 0.06 * p;
       text('IST DEIN', 540, 720, 108, { scale: s, glow: 30 });
@@ -390,7 +391,7 @@ function scene(cfg) {
     g.fillRect(0, 0, W, H);
     g.save();
     // Kameraschlag bei den Szenenwechseln
-    for (const c of [0, tHook * 0.52, tHook, tDrop]) {
+    for (const c of [0, tCut, tHook, tDrop]) {
       const d = t - c;
       if (c && d >= 0 && d < 0.25) {
         const s = 1 + 0.09 * (1 - out(d / 0.25));
@@ -399,7 +400,7 @@ function scene(cfg) {
     }
     if (t < tHook) hook(t); else if (t < tDrop) drop(t); else end(t);
     g.restore();
-    for (const c of [tHook * 0.52, tHook, tDrop]) {
+    for (const c of [tCut, tHook, tDrop]) {
       const d = t - c;
       if (d >= 0 && d < 0.18) { g.fillStyle = `rgba(255,120,60,${0.55 * (1 - d / 0.18)})`; g.fillRect(0, 0, W, H); }
     }
@@ -462,7 +463,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const page = await openPage();
 try {
   const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'Bilder und Videos', 'Logo', 'RaveIntoGrave_ProfilBild.png')).toString('base64');
-  const cfg = { fests, GERMANY, year, beat, times, tHook, tDrop, tLoop, logo, total, stand };
+  const cfg = { fests, GERMANY, year, beat, times, tCut, tHook, tDrop, tLoop, logo, total, stand };
   await page.evaluate(`(async () => {
     while (!document.getElementById('c')) await new Promise(r => setTimeout(r, 50));
     await Promise.all(["700 40px 'Rajdhani'", "40px 'Share Tech Mono'", "40px 'Archivo Black'"].map(f => document.fonts.load(f)));
