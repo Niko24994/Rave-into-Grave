@@ -2,11 +2,13 @@
  * Rave into Grave — animiertes Jahres-Reel (1080×1920, 30 fps)
  *
  * Usage:
- *   node social/generate_year_reel.mjs [JAHR] [--musik "Datei.mp3" --ab 143.5] [--frames 0,2.5,10]
+ *   node social/generate_year_reel.mjs [JAHR] [--musik "Datei.mp3" --ab 143.5] [--uebergang 20] [--frames 0,2.5,10]
  *
  * Ablauf: Aufhänger ("Ist dein Festival dabei?") → jedes Festival schlägt einzeln auf der
  * Karte ein, mit Name, Datum und Ort → Schluss mit Teilen-Aufruf.
  * Mit --musik wird das Tempo des Ausschnitts erkannt und die Schnitte liegen auf dem Beat.
+ * Mit --uebergang springt die Musik nach ca. so vielen Sekunden per DJ-Übergang zurück zum Anfang
+ * (auf ganze 16-Beat-Phrasen gerundet).
  * --frames schreibt nur Einzelbilder (zum Prüfen) statt des Videos.
  */
 
@@ -92,6 +94,15 @@ function detectBeat(file, from) {
       if (s / n > best.score) best = { score: s / n, bpm, period: 60 / bpm, offset: off / fr };
     }
   }
+  const coarse = best.bpm;
+  for (let bpm = coarse - 0.25; bpm <= coarse + 0.25; bpm += 0.01) {
+    const lag = fr * 60 / bpm;
+    for (let off = 0; off < lag; off += 0.5) {
+      let s = 0, n = 0;
+      for (let x = off; x < onset.length; x += lag) { s += at(x); n++; }
+      if (s / n > best.score) best = { score: s / n, bpm, period: 60 / bpm, offset: off / fr };
+    }
+  }
   return best;
 }
 const track = musicFile ? path.join(SOUNDS, musicFile) : null;
@@ -110,10 +121,60 @@ for (let m = 0; m < 12; m++) {
 }
 const tDrop = onBeat(cursor + 0.2);
 const total = Math.round((tDrop + 4) * FPS) / FPS;
+const jumpAfter = Number(opt('uebergang') || 0);
+const tLoop = jumpAfter ? beat.offset + Math.max(1, Math.round((jumpAfter - beat.offset) / (16 * beat.period))) * 16 * beat.period : null;
+
+// ─── Musikmix mit Übergang zurück zum Anfang ───
+function buildMix() {
+  const rate = 44100;
+  const raw = execFileSync(FFMPEG, ['-v', 'error', '-ss', String(musicFrom), '-t', String(total + 1), '-i', track, '-ac', '2', '-ar', String(rate), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
+  const src = new Float32Array(raw.buffer, raw.byteOffset, raw.length >> 2);
+  const len = Math.round(total * rate);
+  const out = new Float32Array(len * 2);
+  const P = beat.period, L = tLoop;
+  const sweepFrom = L - 8 * P, riseFrom = L - 4 * P, gapFrom = L - 0.5 * P;
+  const start = Math.round(beat.offset * rate);
+  let seed = 7;
+  const noise = () => { seed = (seed * 16807) % 2147483647; return seed / 1073741824 - 1; };
+  const biquad = () => ({ x1: 0, x2: 0, y1: 0, y2: 0 });
+  const highpass = (st, x, f) => {
+    const w = 2 * Math.PI * f / rate, c = Math.cos(w), al = Math.sin(w) / (2 * 0.9), a0 = 1 + al;
+    const y = ((1 + c) / 2 * x - (1 + c) * st.x1 + (1 + c) / 2 * st.x2 + 2 * c * st.y1 - (1 - al) * st.y2) / a0;
+    st.x2 = st.x1; st.x1 = x; st.y2 = st.y1; st.y1 = y;
+    return y;
+  };
+  const hp = [biquad(), biquad()], riser = biquad(), crash = biquad();
+  for (let n = 0; n < len; n++) {
+    const t = n / rate;
+    let extra = 0;
+    const v = [0, 0];
+    if (t < L) {
+      const sweep = Math.min(1, Math.max(0, (t - sweepFrom) / (L - sweepFrom)));
+      const f = 25 * Math.pow(1100 / 25, sweep);
+      const gap = t > gapFrom ? Math.max(0, 1 - (t - gapFrom) / 0.03) : 1;
+      for (let c = 0; c < 2; c++) {
+        const y = highpass(hp[c], src[n * 2 + c] || 0, f);
+        v[c] = (sweep > 0 ? y : src[n * 2 + c]) * gap;
+      }
+      if (t > riseFrom) {
+        const r = (t - riseFrom) / (L - riseFrom);
+        extra = highpass(riser, noise(), 500 * Math.pow(14, r)) * 0.16 * r * r;
+      }
+    } else {
+      const d = t - L;
+      const m = start + n - Math.round(L * rate);
+      for (let c = 0; c < 2; c++) v[c] = src[m * 2 + c] || 0;
+      if (d < 1.2) extra = highpass(crash, noise(), 4000) * 0.14 * Math.exp(-d * 4) + Math.sin(2 * Math.PI * 52 * d) * 0.3 * Math.exp(-d * 6);
+    }
+    const fade = Math.min(1, (total - t) / 0.6);
+    for (let c = 0; c < 2; c++) out[n * 2 + c] = (v[c] + extra) * fade;
+  }
+  return Buffer.from(out.buffer);
+}
 
 // ─── Szene (läuft im Browser) ───
 function scene(cfg) {
-  const { fests, GERMANY, year, beat, times, tHook, tDrop, total, stand } = cfg;
+  const { fests, GERMANY, year, beat, times, tHook, tDrop, tLoop, logo, total, stand } = cfg;
   const W = 1080, H = 1920, N = fests.length;
   const cv = document.getElementById('c');
   const g = cv.getContext('2d');
@@ -183,11 +244,23 @@ function scene(cfg) {
     g.restore();
   }
 
-  function wordmark(y, size) {
-    text('RAVE', 540, y, size, { spacing: size * 0.14 });
-    text('INTO', 540, y + size * 0.62, size * 0.32, { color: '#ff5c33', spacing: size * 0.16 });
-    text('GRAVE', 540, y + size * 1.24, size, { spacing: size * 0.1 });
-  }
+  const mark = document.createElement('canvas');
+  mark.width = 880; mark.height = 480;
+  const img = new Image();
+  img.onload = () => {
+    const m = mark.getContext('2d');
+    m.drawImage(img, 100, 300, 880, 480, 0, 0, 880, 480);
+    const d = m.getImageData(0, 0, 880, 480);
+    for (let p = 0; p < d.data.length; p += 4) {
+      const max = Math.max(d.data[p], d.data[p + 1], d.data[p + 2]);
+      const a = clamp((max - 44) / 190);
+      if (max) for (let c = 0; c < 3; c++) d.data[p + c] = d.data[p + c] * 255 / max;
+      d.data[p + 3] = 255 * a;
+    }
+    m.putImageData(d, 0, 0);
+  };
+  img.src = logo;
+  const drawLogo = (cy, w) => g.drawImage(mark, 540 - w / 2, cy - w * 480 / 880 / 2, w, w * 480 / 880);
 
   // ── 1) Aufhänger ──
   function hook(t) {
@@ -213,9 +286,9 @@ function scene(cfg) {
       text('DABEI?', 540, 995, 132, { scale: s, glow: 28, max: 900 });
     } else {
       const k = back((t - half) / 0.28);
-      text(String(N), 540, 740, 400, { color: ORANGE, glow: 60, scale: k });
-      text('FESTIVALS ' + year, 540, 1030, 96, { scale: k, glow: 24, max: 980 });
-      text('SCHAU GENAU HIN', 540, 1170, 54, { font: 'Share Tech Mono', color: YELLOW, alpha: out((t - half - 0.2) / 0.2) });
+      text(String(N), 540, 770, 250, { color: ORANGE, glow: 48, scale: k });
+      text('FESTIVALS ' + year, 540, 970, 76, { scale: k, glow: 22, max: 900 });
+      text('SCHAU GENAU HIN', 540, 1090, 46, { font: 'Share Tech Mono', color: YELLOW, alpha: out((t - half - 0.2) / 0.2) });
     }
   }
 
@@ -290,7 +363,7 @@ function scene(cfg) {
     fests.forEach(f => { const [x, y] = P(f.lat, f.lng); dot(x, y, 7 + 3 * p, ORANGE, 18 + 16 * p); });
 
     const k = back(a / 0.3);
-    text(N + ' FESTIVALS', 540, 250, 108, { color: ORANGE, glow: 34, scale: k, max: 960 });
+    text(N + ' FESTIVALS', 540, 250, 84, { color: ORANGE, glow: 34, scale: k, max: 960 });
     text('UND ES KOMMEN NOCH MEHR', 540, 365, 56, { font: 'Rajdhani', weight: '700', max: 940, alpha: out((a - 0.3) / 0.2) });
 
     const c = back((a - 0.9) / 0.3);
@@ -302,7 +375,7 @@ function scene(cfg) {
     text(`Stand ${stand} · nur bisher angekündigte Termine`, 540, 1575, 28, { font: 'Share Tech Mono', color: '#c9a06a', max: 940 });
   }
 
-  return function render(t) {
+  const render = function (t) {
     g.clearRect(0, 0, W, H);
     g.fillStyle = 'rgba(6,4,4,0.82)';
     g.fillRect(0, 0, W, H);
@@ -317,15 +390,16 @@ function scene(cfg) {
     }
     if (t < tHook) hook(t); else if (t < tDrop) drop(t); else end(t);
     g.restore();
-    for (const c of [tHook * 0.52, tHook, tDrop]) {
+    for (const c of [tHook * 0.52, tHook, tDrop, ...(tLoop ? [tLoop] : [])]) {
       const d = t - c;
       if (d >= 0 && d < 0.18) { g.fillStyle = `rgba(255,120,60,${0.55 * (1 - d / 0.18)})`; g.fillRect(0, 0, W, H); }
     }
     if (t < tHook || t >= tDrop) {
-      g.save(); g.translate(540, t < tHook ? 250 : 1700); g.scale(0.62, 0.62); g.translate(-540, 0); wordmark(0, 100); g.restore();
+      if (t < tHook) drawLogo(300, 620); else drawLogo(1725, 430);
     }
     return cv.toDataURL('image/png').slice(22);
   };
+  return img.decode().then(() => new Promise(r => setTimeout(r, 50))).then(() => render);
 }
 
 // ─── Browser-Steuerung ───
@@ -378,11 +452,12 @@ const outDir = path.join(__dirname, 'output', `${year}_jahresuebersicht`);
 fs.mkdirSync(outDir, { recursive: true });
 const page = await openPage();
 try {
-  const cfg = { fests, GERMANY, year, beat, times, tHook, tDrop, total, stand };
+  const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'Bilder und Videos', 'Logo', 'RaveIntoGrave_ProfilBild.png')).toString('base64');
+  const cfg = { fests, GERMANY, year, beat, times, tHook, tDrop, tLoop, logo, total, stand };
   await page.evaluate(`(async () => {
     while (!document.getElementById('c')) await new Promise(r => setTimeout(r, 50));
     await Promise.all(["700 40px 'Rajdhani'", "40px 'Share Tech Mono'", "40px 'Archivo Black'"].map(f => document.fonts.load(f)));
-    window.render = (${scene.toString()})(${JSON.stringify(cfg)});
+    window.render = await (${scene.toString()})(${JSON.stringify(cfg)});
     return true;
   })()`);
   console.log(`${fests.length} Festivals · ${beat.bpm} BPM · ${total.toFixed(1)} s`);
@@ -409,7 +484,11 @@ try {
     console.log('Fertig:', silent);
     if (track) {
       const withMusic = silent.replace('.mp4', '_MIT_MUSIK.mp4');
-      execFileSync(FFMPEG, ['-v', 'error', '-y', '-i', silent, '-ss', String(musicFrom), '-t', String(total), '-i', track, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-af', `afade=t=out:st=${(total - 0.6).toFixed(2)}:d=0.6`, '-shortest', '-movflags', '+faststart', withMusic]);
+      const audio = tLoop && tLoop + 4 < total
+        ? { input: ['-f', 'f32le', '-ar', '44100', '-ac', '2', '-i', '-'], data: buildMix(), af: 'alimiter=limit=0.97:level=false' }
+        : { input: ['-ss', String(musicFrom), '-t', String(total), '-i', track], af: `afade=t=out:st=${(total - 0.6).toFixed(2)}:d=0.6` };
+      execFileSync(FFMPEG, ['-v', 'error', '-y', '-i', silent, ...audio.input, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-af', audio.af, '-shortest', '-movflags', '+faststart', withMusic], { input: audio.data, maxBuffer: 1 << 28 });
+      if (tLoop) console.log(`Übergang bei ${tLoop.toFixed(2)} s`);
       console.log('Fertig:', withMusic);
     }
   }
