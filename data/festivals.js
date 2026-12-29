@@ -2813,6 +2813,22 @@ const festivals = [
     "anfahrt": "Adresse: Kulturzentrum Johanniskirche, Johannisplatz 6/8, 02708 Löbau. Löbau ist laut Veranstalter gut mit Bus und Bahn im Nahverkehr erreichbar; die Kirche liegt in der Innenstadt. Mit dem Auto aus Richtung Bautzen über die B6 nach Löbau, dann über Weißenberger Straße/Poststraße zum Promenadenring und zum Nikolaiplatz — von dort sind es ca. 100 Meter. Der öffentliche Parkplatz am Nikolaiplatz ist kostenfrei (werktags ab 18 Uhr, samstags ab 14 Uhr, sonntags ganztägig); ein Behindertenparkplatz liegt direkt vor dem Gebäude am Johannisplatz."
   },
   {
+    "name": "NOISY FESTIVAL 2027",
+    "date": "2027-01-15",
+    "dateDisplay": "15. Januar 2027",
+    "location": "Cruise Center Altona, Hamburg",
+    "genre": [
+      "Techno",
+      "Electronic",
+      "House"
+    ],
+    "url": "https://www.noi-sy.com/",
+    "soldOut": false,
+    "description": "Direkt am Elbufer: Techno, Electro und House zwischen Hafenkränen und Kreuzfahrtterminal.",
+    "lat": 53.5436585,
+    "lng": 9.9370696
+  },
+  {
     "name": "EMPIRE OF GOA 2027",
     "date": "2027-01-16",
     "dateDisplay": "16. Januar 2027",
