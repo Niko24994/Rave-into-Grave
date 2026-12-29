@@ -98,13 +98,13 @@ const track = musicFile ? path.join(SOUNDS, musicFile) : null;
 const beat = track ? detectBeat(track, musicFrom) : { bpm: 140, period: 60 / 140, offset: 0 };
 const onBeat = t => beat.offset + Math.round((t - beat.offset) / beat.period) * beat.period;
 const tHook = onBeat(2.6);
-// Einschlagzeiten: jedes Festival 0,15 s, jeder Monat mindestens 0,8 s
+// Einschlagzeiten: jedes Festival 0,22 s, jeder Monat mindestens 1 s
 const times = [];
 let cursor = tHook;
 for (let m = 0; m < 12; m++) {
   const n = fests.filter(f => f.month === m).length;
   if (!n) continue;
-  const dur = Math.max(0.8, n * 0.15);
+  const dur = Math.max(1, n * 0.22);
   for (let i = 0; i < n; i++) times.push(cursor + i * dur / n);
   cursor += dur;
 }
@@ -208,9 +208,9 @@ function scene(cfg) {
     const half = tHook * 0.52;
     if (t < half) {
       const s = 1 + 0.06 * p;
-      text('IST DEIN', 540, 660, 150, { scale: s, glow: 30 });
-      text('FESTIVAL', 540, 850, 180, { color: ORANGE, scale: s, glow: 40, max: 980 });
-      text('DABEI?', 540, 1050, 180, { scale: s, glow: 30, max: 980 });
+      text('IST DEIN', 540, 720, 108, { scale: s, glow: 30 });
+      text('FESTIVAL', 540, 855, 132, { color: ORANGE, scale: s, glow: 36, max: 900 });
+      text('DABEI?', 540, 995, 132, { scale: s, glow: 28, max: 900 });
     } else {
       const k = back((t - half) / 0.28);
       text(String(N), 540, 740, 400, { color: ORANGE, glow: 60, scale: k });
