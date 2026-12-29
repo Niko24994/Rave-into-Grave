@@ -336,6 +336,7 @@ const KNOWN_FALSE_POSITIVES = new Set([
 // laufend weitere (falsche) Termine liefert — neue Daten unter diesem Namen
 // werden komplett ignoriert.
 const SINGLE_DATE_SERIES = new Set([
+  'futurebeatzzfestival2027', // 2027 nicht bestaetigt; Quelle liefert gleitende Januar-Daten (02.01., 08.01.)
   'openbeatz2026', // echter Termin 24.-26.07.2026; die Quelle liefert taeglich ein gleitendes Rollover-Datum (21.12., 23.12. ...)
   'openbeatz2027', // echter Termin 23.-25.07.2027 (bereits gelistet); gleiches Rollover-Problem
   'weareonehydropoolsesh2026', // echter Termin 22.08.2026; Quelle liefert Fehltermine (31.12. u.a.)
