@@ -7,7 +7,7 @@
  * Ablauf: Aufhänger ("Ist dein Festival dabei?") → jedes Festival schlägt einzeln auf der
  * Karte ein, mit Name, Datum und Ort → Schluss mit Teilen-Aufruf.
  * Mit --musik wird das Tempo des Ausschnitts erkannt und die Schnitte liegen auf dem Beat.
- * Mit --uebergang springt die Musik nach ca. so vielen Sekunden per DJ-Übergang zurück zum Anfang
+ * Mit --uebergang springt die Musik nach ca. so vielen Sekunden per DJ-Blende zurück zum Anfang
  * (auf ganze 16-Beat-Phrasen gerundet).
  * --frames schreibt nur Einzelbilder (zum Prüfen) statt des Videos.
  */
@@ -126,48 +126,43 @@ const tLoop = jumpAfter ? beat.offset + Math.max(1, Math.round((jumpAfter - beat
 
 // ─── Musikmix mit Übergang zurück zum Anfang ───
 function buildMix() {
-  const rate = 44100;
-  const raw = execFileSync(FFMPEG, ['-v', 'error', '-ss', String(musicFrom), '-t', String(total + 1), '-i', track, '-ac', '2', '-ar', String(rate), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
+  // DJ-Blende: der Anfang läuft ab 16 Beats vor dem Übergang schon mit (Takt auf Takt),
+  // das auslaufende Stück verliert Bass und wird ausgeblendet. Der Beat reißt nie ab.
+  const rate = 44100, P = beat.period, L = tLoop;
+  const blendFrom = L - 16 * P;
+  const lead = Math.min(musicFrom, 16 * P + 1); // Vorlauf vor der Startstelle
+  const raw = execFileSync(FFMPEG, ['-v', 'error', '-ss', String(musicFrom - lead), '-t', String(total + lead + 1), '-i', track, '-ac', '2', '-ar', String(rate), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
   const src = new Float32Array(raw.buffer, raw.byteOffset, raw.length >> 2);
   const len = Math.round(total * rate);
   const out = new Float32Array(len * 2);
-  const P = beat.period, L = tLoop;
-  const sweepFrom = L - 8 * P, riseFrom = L - 4 * P, gapFrom = L - 0.5 * P;
-  const start = Math.round(beat.offset * rate);
-  let seed = 7;
-  const noise = () => { seed = (seed * 16807) % 2147483647; return seed / 1073741824 - 1; };
+  const a0n = Math.round(lead * rate);                          // Quelle bei t=0
+  const b0n = Math.round((lead + beat.offset - L) * rate);      // Quelle für den Rücksprung bei t=0
   const biquad = () => ({ x1: 0, x2: 0, y1: 0, y2: 0 });
   const highpass = (st, x, f) => {
-    const w = 2 * Math.PI * f / rate, c = Math.cos(w), al = Math.sin(w) / (2 * 0.9), a0 = 1 + al;
-    const y = ((1 + c) / 2 * x - (1 + c) * st.x1 + (1 + c) / 2 * st.x2 + 2 * c * st.y1 - (1 - al) * st.y2) / a0;
+    const w = 2 * Math.PI * f / rate, c = Math.cos(w), al = Math.sin(w) / (2 * 0.707), d = 1 + al;
+    const y = ((1 + c) / 2 * x - (1 + c) * st.x1 + (1 + c) / 2 * st.x2 + 2 * c * st.y1 - (1 - al) * st.y2) / d;
     st.x2 = st.x1; st.x1 = x; st.y2 = st.y1; st.y1 = y;
     return y;
   };
-  const hp = [biquad(), biquad()], riser = biquad(), crash = biquad();
+  const hp = [biquad(), biquad()];
+  const clamp01 = v => Math.min(1, Math.max(0, v));
   for (let n = 0; n < len; n++) {
     const t = n / rate;
-    let extra = 0;
-    const v = [0, 0];
-    if (t < L) {
-      const sweep = Math.min(1, Math.max(0, (t - sweepFrom) / (L - sweepFrom)));
-      const f = 25 * Math.pow(1100 / 25, sweep);
-      const gap = t > gapFrom ? Math.max(0, 1 - (t - gapFrom) / 0.03) : 1;
-      for (let c = 0; c < 2; c++) {
-        const y = highpass(hp[c], src[n * 2 + c] || 0, f);
-        v[c] = (sweep > 0 ? y : src[n * 2 + c]) * gap;
-      }
-      if (t > riseFrom) {
-        const r = (t - riseFrom) / (L - riseFrom);
-        extra = highpass(riser, noise(), 500 * Math.pow(14, r)) * 0.16 * r * r;
-      }
-    } else {
-      const d = t - L;
-      const m = start + n - Math.round(L * rate);
-      for (let c = 0; c < 2; c++) v[c] = src[m * 2 + c] || 0;
-      if (d < 1.2) extra = highpass(crash, noise(), 4000) * 0.14 * Math.exp(-d * 4) + Math.sin(2 * Math.PI * 52 * d) * 0.3 * Math.exp(-d * 6);
-    }
+    const x = clamp01((t - blendFrom) / (L - blendFrom));       // 0 → 1 über die Blende
+    const gainA = Math.cos(x * Math.PI / 2);
+    const gainB = Math.sin(clamp01(x * 1.6) * Math.PI / 2);     // neuer Teil ist früher da
+    const f = 20 * Math.pow(350 / 20, clamp01(x * 3));          // Bass raus beim alten Teil
     const fade = Math.min(1, (total - t) / 0.6);
-    for (let c = 0; c < 2; c++) out[n * 2 + c] = (v[c] + extra) * fade;
+    for (let c = 0; c < 2; c++) {
+      let v = 0;
+      if (t < L) {
+        const a = src[(a0n + n) * 2 + c] || 0;
+        const filtered = highpass(hp[c], a, f);
+        v += (x > 0 ? filtered : a) * gainA;
+      }
+      if (x > 0) v += (src[(b0n + n) * 2 + c] || 0) * gainB;
+      out[n * 2 + c] = v * fade;
+    }
   }
   return Buffer.from(out.buffer);
 }
@@ -390,7 +385,7 @@ function scene(cfg) {
     }
     if (t < tHook) hook(t); else if (t < tDrop) drop(t); else end(t);
     g.restore();
-    for (const c of [tHook * 0.52, tHook, tDrop, ...(tLoop ? [tLoop] : [])]) {
+    for (const c of [tHook * 0.52, tHook, tDrop]) {
       const d = t - c;
       if (d >= 0 && d < 0.18) { g.fillStyle = `rgba(255,120,60,${0.55 * (1 - d / 0.18)})`; g.fillRect(0, 0, W, H); }
     }
