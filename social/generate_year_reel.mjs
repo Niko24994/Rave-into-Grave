@@ -69,6 +69,19 @@ const fests = JSON.parse(src.match(/const festivals = (\[[\s\S]*?\]);\s*export d
     lat: f.lat, lng: f.lng,
   }));
 if (!fests.length) throw new Error('Keine Festivals für ' + year);
+// Festivals am selben Ort (z.B. Maimarkthalle) nur für die Karte leicht auffächern
+const placed = [];
+const K = Math.cos(51 * Math.PI / 180), MIN_GAP = 0.13;
+for (const f of fests) {
+  let lat = f.lat, lng = f.lng;
+  for (let i = 1; placed.some(p => Math.hypot(p.lat - lat, (p.lng - lng) * K) < MIN_GAP) && i < 300; i++) {
+    const r = MIN_GAP * 0.75 * Math.sqrt(i), a = i * 2.4;
+    lat = f.lat + r * Math.sin(a);
+    lng = f.lng + r * Math.cos(a) / K;
+  }
+  f.lat = lat; f.lng = lng;
+  placed.push(f);
+}
 const stand = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
 // ─── Takt aus der Musik ───
@@ -364,10 +377,11 @@ function scene(cfg) {
     const c = back((a - 0.9) / 0.3);
     if (a > 0.9) {
       text('SCHICK DAS', 540, 1280, 84, { scale: c, glow: 24 });
-      text('DEINEN FREUNDEN', 540, 1385, 96, { color: YELLOW, scale: c * (1 + 0.04 * p), glow: 30, max: 960 });
-      text('Alle Infos auf raveintograve.de', 540, 1495, 36, { font: 'Share Tech Mono', color: '#fff' });
+      text('DEINEN RAVE-BUDDYS', 540, 1385, 90, { color: YELLOW, scale: c * (1 + 0.04 * p), glow: 30, max: 960 });
     }
-    text(`Stand ${stand} · nur bisher angekündigte Termine`, 540, 1575, 28, { font: 'Share Tech Mono', color: '#c9a06a', max: 940 });
+    text('ALLE INFOS AUF', 540, 1505, 34, { font: 'Share Tech Mono', color: '#fff', spacing: 4 });
+    text('raveintograve.de', 540, 1580, 76, { color: ORANGE, glow: 30, max: 900 });
+    text(`Stand ${stand} · nur bisher angekündigte Termine`, 540, 1675, 28, { font: 'Share Tech Mono', color: '#c9a06a', max: 940 });
   }
 
   const render = function (t) {
@@ -390,7 +404,7 @@ function scene(cfg) {
       if (d >= 0 && d < 0.18) { g.fillStyle = `rgba(255,120,60,${0.55 * (1 - d / 0.18)})`; g.fillRect(0, 0, W, H); }
     }
     if (t < tHook || t >= tDrop) {
-      if (t < tHook) drawLogo(300, 620); else drawLogo(1725, 430);
+      if (t < tHook) drawLogo(300, 620);
     }
     return cv.toDataURL('image/png').slice(22);
   };

@@ -1022,8 +1022,8 @@ const festivals = [
     "url": "https://www.shifted-festival.com/de",
     "soldOut": false,
     "description": "Unabhängiges Festival für Trance, Groove und Hard Techno im geheimen Waldgelände Brandenburgs — 85 km von Berlin, starke Musik, fairer Preis.",
-    "lat": 52.8455492,
-    "lng": 13.2461296,
+    "lat": 51.995,
+    "lng": 12.985,
     "about": "Shifted findet auf einem ehemaligen sowjetischen Militärflugplatz aus dem Kalten Krieg statt, der nach dem Zusammenbruch der Sowjetunion aufgegeben wurde. Über 15 Jahre verwandelte sich das als „Secret Forest\" bekannte Areal in Brandenburg in einen Kreativraum für Festivals. Seit der ersten Ausgabe 2024 verbindet Shifted futuristisches Stage-Design mit Underground-Electronic-Sound aus Trance, Hard- und Groove-Techno — mit besonderem Fokus auf Nachwuchskünstler:innen.",
     "anfahrt": "Das Festivalgelände (Secret Forest) liegt auf dem ehemaligen Militärflugplatz Flugplatzweg 6, 14913 Niedergörsdorf — rund eine Autostunde von Berlin entfernt. Mit der Bahn geht es mit der RE3 ab Berlin bis Jüterbog, von dort bringt ein Shuttle euch direkt zum Gelände."
   },
@@ -1452,8 +1452,8 @@ const festivals = [
     "url": "https://wildemoehrefestival.de",
     "soldOut": false,
     "description": "Underground Techno-Festival in der Lausitz — experimentell, naturverbunden, für Menschen die mehr wollen als Mainstream.",
-    "lat": 51.5119509,
-    "lng": 13.3505194,
+    "lat": 51.66,
+    "lng": 14.2,
     "about": "Wilde Möhre setzt bewusst auf das Gegenteil vom kommerziellen Großfestival: bargeldloses Bezahlsystem, rein vegane Verpflegung, ökologisches Camping mit Mülltrennung und einem eigenen Awareness-Team. Seit 2014 verwandelt sich das Gelände bei Drebkau in der Lausitz — selbst Resultat einer gefluteten Braunkohlegrube — jedes Jahr in eine Kunst- und Klanglandschaft. Über einen offenen Call bewerben sich Künstler:innen jährlich neu um einen Platz; eine Jury wählt nach Konzept, Nachhaltigkeit und Beteiligungsgrad aus. Bewusst überschaubar bei 5.000 bis 6.000 Besuchern.",
     "anfahrt": "Wichtiger Hinweis: Viele Navigationsgeräte berechnen bei Eingabe der Geländeadresse eine falsche Route — besser zu den offiziell angegebenen Koordinaten einer nahegelegenen Kreuzung navigieren, ab dort führen Beschilderung und Helfer zum Gelände (Adresse: Göritz 5, 03116 Drebkau). Mit der Bahn geht es bis Calau, von dort bringt ein kostenpflichtiger Shuttle (Bassliner) direkt zum Festival. Falsch geparkte Autos werden in Kooperation mit der Stadt Drebkau abgeschleppt."
   },
@@ -4148,8 +4148,8 @@ const festivals = [
     "url": "https://www.shifted-festival.com/de",
     "soldOut": false,
     "description": "Unabhängiges Festival für Trance, Groove und Hard Techno im Secret Forest in Brandenburg — vier Tage, neue Floors, fairer Preis.",
-    "lat": 52.8455492,
-    "lng": 13.2461296,
+    "lat": 51.995,
+    "lng": 12.985,
     "about": "Shifted findet auf einem ehemaligen sowjetischen Militärflugplatz aus dem Kalten Krieg statt, der nach dem Zusammenbruch der Sowjetunion aufgegeben wurde. Über 15 Jahre verwandelte sich das als „Secret Forest\" bekannte Areal in Brandenburg in einen Kreativraum für Festivals. Seit der ersten Ausgabe 2024 verbindet Shifted futuristisches Stage-Design mit Underground-Electronic-Sound aus Trance, Hard- und Groove-Techno — mit besonderem Fokus auf Nachwuchskünstler:innen. Für 2027 kündigen die Veranstalter an, dass der Hard-Techno-Floor einen neuen Platz bekommt, der Groove-Floor wächst und ein neuer House-Floor dazukommt. Laut Listings läuft das Festival vom 5. bis 8. August; ein Social-Post nennt abweichend den 6. bis 9. August.",
     "anfahrt": "Das Festivalgelände (Secret Forest) liegt auf dem ehemaligen Militärflugplatz Flugplatzweg 6, 14913 Niedergörsdorf — rund eine Autostunde von Berlin entfernt. Mit der Bahn geht es mit der RE3 ab Berlin bis Jüterbog, von dort bringt ein Shuttle euch direkt zum Gelände."
   },
@@ -4477,8 +4477,8 @@ const festivals = [
     "url": "https://wildemoehrefestival.de",
     "soldOut": false,
     "description": "Underground Techno-Festival in der Lausitz — experimentell, naturverbunden, für Menschen die mehr wollen als Mainstream.",
-    "lat": 51.5119509,
-    "lng": 13.3505194,
+    "lat": 51.66,
+    "lng": 14.2,
     "about": "Wilde Möhre setzt bewusst auf das Gegenteil vom kommerziellen Großfestival: bargeldloses Bezahlsystem, rein vegane Verpflegung, ökologisches Camping mit Mülltrennung und einem eigenen Awareness-Team. Seit 2014 verwandelt sich das Gelände bei Drebkau in der Lausitz — selbst Resultat einer gefluteten Braunkohlegrube — jedes Jahr in eine Kunst- und Klanglandschaft. Über einen offenen Call bewerben sich Künstler:innen jährlich neu um einen Platz; eine Jury wählt nach Konzept, Nachhaltigkeit und Beteiligungsgrad aus. Bewusst überschaubar bei 5.000 bis 6.000 Besuchern.",
     "anfahrt": "Wichtiger Hinweis: Viele Navigationsgeräte berechnen bei Eingabe der Geländeadresse eine falsche Route — besser zu den offiziell angegebenen Koordinaten einer nahegelegenen Kreuzung navigieren, ab dort führen Beschilderung und Helfer zum Gelände (Adresse: Göritz 5, 03116 Drebkau). Mit der Bahn geht es bis Calau, von dort bringt ein kostenpflichtiger Shuttle (Bassliner) direkt zum Festival. Falsch geparkte Autos werden in Kooperation mit der Stadt Drebkau abgeschleppt."
   },
