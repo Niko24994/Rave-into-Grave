@@ -296,7 +296,7 @@ function scene(cfg) {
     const c = back((a - 0.9) / 0.3);
     if (a > 0.9) {
       text('SCHICK DAS', 540, 1280, 84, { scale: c, glow: 24 });
-      text('DEINER CREW', 540, 1385, 96, { color: YELLOW, scale: c * (1 + 0.04 * p), glow: 30, max: 960 });
+      text('DEINEN FREUNDEN', 540, 1385, 96, { color: YELLOW, scale: c * (1 + 0.04 * p), glow: 30, max: 960 });
       text('Alle Infos auf raveintograve.de', 540, 1495, 36, { font: 'Share Tech Mono', color: '#fff' });
     }
     text(`Stand ${stand} · nur bisher angekündigte Termine`, 540, 1575, 28, { font: 'Share Tech Mono', color: '#c9a06a', max: 940 });
