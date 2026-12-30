@@ -4557,6 +4557,22 @@ const festivals = [
     "anfahrt": "Mit dem Auto über die A620 (Ausfahrt Völklingen) oder die A8 (Ausfahrt Saarbrücken-Klarenthal). Mit der Bahn geht es bis Saarbrücken Hauptbahnhof, von dort mit der S1 nach Völklingen — von der Haltestelle sind es nur rund 5 Minuten Fußweg zum Hütteneingang."
   },
   {
+    "name": "ZUKUNFTSMUSIK OPEN AIR 2027",
+    "date": "2027-08-20",
+    "endDate": "2027-08-22",
+    "dateDisplay": "20.–22. August 2027",
+    "location": "ZOA Infield, Ecklak, Schleswig-Holstein",
+    "genre": [
+      "Techno",
+      "Electronic"
+    ],
+    "url": "https://zukunftsmusik-openair.de/",
+    "soldOut": false,
+    "description": "Techno Open Air in der norddeutschen Natur — Ecklak als ruhiger Gegenpol zu den großen Festivals.",
+    "lat": 54.1853998,
+    "lng": 9.8220089
+  },
+  {
     "name": "ELECTRIC HORIZON FESTIVAL 2027",
     "date": "2027-08-21",
     "dateDisplay": "21. August 2027",
@@ -4569,21 +4585,6 @@ const festivals = [
     "description": "Hard Techno Open Air im Weldegarten Plankstadt — für alle die wissen was wirklich hart ist.",
     "lat": 49.4683637,
     "lng": 8.5239462
-  },
-  {
-    "name": "ZUKUNFTSMUSIK OPEN AIR 2027",
-    "date": "2027-08-22",
-    "dateDisplay": "22. August 2027",
-    "location": "ZOA Infield, Ecklak, Schleswig-Holstein",
-    "genre": [
-      "Techno",
-      "Electronic"
-    ],
-    "url": "https://zukunftsmusik-openair.de/",
-    "soldOut": false,
-    "description": "Techno Open Air in der norddeutschen Natur — Ecklak als ruhiger Gegenpol zu den großen Festivals.",
-    "lat": 54.1853998,
-    "lng": 9.8220089
   },
   {
     "name": "INDIAN SPIRIT 2027",
