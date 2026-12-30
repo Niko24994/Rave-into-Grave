@@ -121,8 +121,9 @@ function detectBeat(file, from) {
 const track = musicFile ? path.join(SOUNDS, musicFile) : null;
 const beat = track ? detectBeat(track, musicFrom) : { bpm: 140, period: 60 / 140, offset: 0 };
 const onBeat = t => beat.offset + Math.round((t - beat.offset) / beat.period) * beat.period;
-const tCut = onBeat(2.6) * 0.52 + beat.period;     // Frage steht einen Schlag länger
-const tHook = onBeat(2.6) + 2 * beat.period;       // Zahl ebenfalls (s. oben)
+// Frage und Zahl stehen gleich lang; der Kartenstart (tHook) liegt auf dem Beat
+const tHook = onBeat(2 * (onBeat(2.6) * 0.52 + beat.period + 0.5));
+const tCut = tHook / 2;
 // Einschlagzeiten: jedes Festival 0,22 s, jeder Monat mindestens 1 s
 const times = [];
 let cursor = tHook;
@@ -470,7 +471,7 @@ try {
     window.render = await (${scene.toString()})(${JSON.stringify(cfg)});
     return true;
   })()`);
-  console.log(`${fests.length} Festivals · ${beat.bpm} BPM · ${total.toFixed(1)} s`);
+  console.log(`${fests.length} Festivals · ${beat.bpm} BPM · ${total.toFixed(1)} s · Seite 1 bis ${tCut.toFixed(2)} s, Seite 2 bis ${tHook.toFixed(2)} s`);
   const bg = ['-stream_loop', '-1', '-i', path.join(ROOT, 'bg.mp4')];
   const filter = '[0:v]scale=-2:1920,crop=1080:1920,fps=30,eq=saturation=0.9[bg];[bg][1:v]overlay[v]';
 

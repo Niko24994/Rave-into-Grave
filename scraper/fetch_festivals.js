@@ -200,6 +200,8 @@ const KNOWN_FALSE_POSITIVES = new Set([
   'teletechfestival20272027-03-12',
   // Auto-Funde 22.-25.12.2026: Rollover ohne verlässliche Quelle (Future Beatzz Jan, Affenkäfig Jan, Third Eye 2027 noch nicht angekündigt)
   'futurebeatzzfestival20272027-01-02',
+  // 30.12.2026: Noisy 2027 – 15.01. ist auf der Seite nur das Datum der nächsten Ticket-Preisstufe
+  'noisyfestival20272027-01-15',
   'affenkfigfestival20272027-01-03',
   'thirdeyefestival20272027-06-27',
   // Auto-Funde Nov/Dez 2026: Rollover-Fehltermine (z.B. Deichbrand im Dezember), Auf'm Rave bewusst nicht gelistet

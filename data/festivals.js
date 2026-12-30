@@ -2813,22 +2813,6 @@ const festivals = [
     "anfahrt": "Adresse: Kulturzentrum Johanniskirche, Johannisplatz 6/8, 02708 Löbau. Löbau ist laut Veranstalter gut mit Bus und Bahn im Nahverkehr erreichbar; die Kirche liegt in der Innenstadt. Mit dem Auto aus Richtung Bautzen über die B6 nach Löbau, dann über Weißenberger Straße/Poststraße zum Promenadenring und zum Nikolaiplatz — von dort sind es ca. 100 Meter. Der öffentliche Parkplatz am Nikolaiplatz ist kostenfrei (werktags ab 18 Uhr, samstags ab 14 Uhr, sonntags ganztägig); ein Behindertenparkplatz liegt direkt vor dem Gebäude am Johannisplatz."
   },
   {
-    "name": "NOISY FESTIVAL 2027",
-    "date": "2027-01-15",
-    "dateDisplay": "15. Januar 2027",
-    "location": "Cruise Center Altona, Hamburg",
-    "genre": [
-      "Techno",
-      "Electronic",
-      "House"
-    ],
-    "url": "https://www.noi-sy.com/",
-    "soldOut": false,
-    "description": "Direkt am Elbufer: Techno, Electro und House zwischen Hafenkränen und Kreuzfahrtterminal.",
-    "lat": 53.5436585,
-    "lng": 9.9370696
-  },
-  {
     "name": "EMPIRE OF GOA 2027",
     "date": "2027-01-16",
     "dateDisplay": "16. Januar 2027",
@@ -3102,6 +3086,23 @@ const festivals = [
     "anfahrt": "Adresse: Rheinlanddamm 202, 44139 Dortmund. Mit dem Eintrittsticket könnt ihr Busse, Bahnen und Straßenbahnen (RE, RB, S-Bahn 2. Klasse) im gesamten VRR-Gebiet kostenlos nutzen — ab Dortmund Hauptbahnhof geht es z. B. mit RB53/RB59/RB52 bis „Signal Iduna Park\" (U45) oder direkt bis „Westfalenhallen\". Parkplätze A3/A4 liegen direkt vor der Halle, Parktickets gibt es vorab im Online-Shop."
   },
   {
+    "name": "VERKNIPT BRAUNSCHWEIG 2027",
+    "date": "2027-04-30",
+    "dateDisplay": "30. April 2027",
+    "location": "Millenium Event Center (MEC), Braunschweig",
+    "genre": [
+      "Hard Techno",
+      "Techno"
+    ],
+    "url": "https://www.verknipt.org/verknipt/tickets/",
+    "soldOut": false,
+    "description": "Verknipt erstmals in Braunschweig — eine Nacht Hard Techno im Millenium Event Center, 22 bis 6 Uhr.",
+    "about": "Verknipt wurde 2012 in Amsterdam gegründet und zählt heute zu den bekanntesten Hard-Techno-Marken weltweit. Am Freitag, 30. April 2027, kommt die Crew erstmals nach Braunschweig: Von 22 bis 6 Uhr wird das Millenium Event Center zur Hard-Techno-Halle, mit hartem Sound und dichtem Dancefloor in der Nacht vor dem 1. Mai. Angekündigt sind unter anderem Ben Techy, Vendex, GO$PEL, myu:sa, Nicolas Julian und Nina Kuhlmann. Zum Mindestalter war bei der Recherche keine Angabe zu finden — bitte vor dem Ticketkauf beim Veranstalter prüfen.",
+    "anfahrt": "Adresse: Millenium Event Center (MEC), Madamenweg 77, 38120 Braunschweig. Mit dem Auto über die A391 bzw. aus der Innenstadt der Beschilderung „Millenium Event Center\" folgen; direkt vor der Halle gibt es laut Betreiber ausreichend kostenfreie Parkplätze. Mit dem Bus bis zur Haltestelle „Schwarzer Kamp\" (Linie 418, Verbindung u. a. zum Hauptbahnhof) — nachts vorher die Abfahrtszeiten auf bsvg.net prüfen. Zu Fuß aus der Innenstadt dem Madamenweg stadtauswärts folgen, die Halle liegt auf der linken Seite. Fahrradstellplätze sind vorhanden.",
+    "lat": 52.2583,
+    "lng": 10.4831
+  },
+  {
     "name": "HEAT FSTVL 2027",
     "date": "2027-05-01",
     "dateDisplay": "1. Mai 2027",
@@ -3183,9 +3184,11 @@ const festivals = [
     ],
     "url": "https://arena-rave.de/event/beachclub-nethen/",
     "soldOut": false,
-    "description": "Angemietete Halle, großes Line-up — Arena Rave macht Station in Beachclub Nethen.",
+    "description": "Open Air am Nethener See bei Oldenburg — drei Stages am Pfingstsonntag, 10 bis 22 Uhr.",
     "lat": 53.30065,
-    "lng": 8.1338552
+    "lng": 8.1338552,
+    "about": "Am Pfingstsonntag, 16. Mai 2027, bringt Arena Rave sein Summer Festival an den Beachclub Nethen in Rastede bei Oldenburg. Von 10 bis 22 Uhr läuft das Programm auf drei Stages: „The Arena\" (Arena Rave feat. Auf’m Rave), die „Cloud Stage\" von Oldenbora und „The Isle\" von Boom Room. Angekündigt sind unter anderem I Hate Models, Klofama, Ben Techy, Mr Polska, Vieze Asbak, Deborah De Luca, Lilly Palmer, Korolova und Agents of Time. Einlass ab 18 Jahren, mit 16 oder 17 nur mit erwachsener Begleitung und „Muttizettel\"; Ausweis mitbringen. Taschen maximal DIN A4, bezahlt wird vor Ort bar oder mit Karte.",
+    "anfahrt": "Adresse: Beachclub Nethen, 26180 Rastede (fürs Navi: Bekhauser Esch 170). Mit dem Auto über die A29, Ausfahrt Hahn-Lehmden, dann der Beschilderung zum Beachclub Nethen folgen. Ohne Auto fährt ein Bus-Shuttle ab Oldenburg Bahnhof, dazu gibt es Bustouren — beides über Feierreisen im Ticketshop buchbar. Zu Parkplätzen und Camping macht der Veranstalter auf der Eventseite keine Angaben. Das Gelände ist nur eingeschränkt barrierefrei."
   },
   {
     "name": "TECHNO FREITAG – ARENA EDITION 2027",
