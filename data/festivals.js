@@ -2743,6 +2743,22 @@ const festivals = [
     "anfahrt": "Adresse: Stadtheider Straße 11, 33609 Bielefeld (Lokschuppen, östlich des Hauptbahnhofs). Mit der Stadtbahn Linie 2 oder dem Nachtexpress N12 bis „Stadtheider Straße“, von dort ca. 3 Minuten zu Fuß; vom Hauptbahnhof sind es zu Fuß etwa 15 Minuten. In den Nächten vor Feiertagen hält der Nachtbus N8 direkt an der Haltestelle „Lokschuppen“. Mit dem Auto über die A2, Abfahrt Bielefeld Zentrum, und weiter über die Stadtheider Straße. Zu Parkmöglichkeiten gibt es keine verlässlichen Angaben — am besten vorab beim Lokschuppen nachsehen und die Öffentlichen nutzen. Hinweis: Bis Ende 2026 gibt es eine Baustelle an der Kreuzung Herforder Straße / Am Stadtholz, der Lokschuppen bleibt aber erreichbar."
   },
   {
+    "name": "HAVELBEATS FESTIVAL 2026",
+    "date": "2026-12-30",
+    "dateDisplay": "30. Dezember 2026",
+    "location": "Schiffbauergasse, Potsdam",
+    "genre": [
+      "Techno",
+      "Electronic",
+      "Trance"
+    ],
+    "url": "https://www.citybounce.de/havelbeats-2026",
+    "soldOut": false,
+    "description": "Potsdams größtes Festival an der Havel — 5 Stages, 50+ Acts, Techno, Trance & Goa direkt am Wasser in der Schiffbauergasse.",
+    "lat": 52.4031259,
+    "lng": 13.0737772
+  },
+  {
     "name": "UNREAL NYEVE-RAVE 2026",
     "date": "2026-12-31",
     "dateDisplay": "31. Dezember 2026",
@@ -4553,6 +4569,21 @@ const festivals = [
     "description": "Hard Techno Open Air im Weldegarten Plankstadt — für alle die wissen was wirklich hart ist.",
     "lat": 49.4683637,
     "lng": 8.5239462
+  },
+  {
+    "name": "ZUKUNFTSMUSIK OPEN AIR 2027",
+    "date": "2027-08-22",
+    "dateDisplay": "22. August 2027",
+    "location": "ZOA Infield, Ecklak, Schleswig-Holstein",
+    "genre": [
+      "Techno",
+      "Electronic"
+    ],
+    "url": "https://zukunftsmusik-openair.de/",
+    "soldOut": false,
+    "description": "Techno Open Air in der norddeutschen Natur — Ecklak als ruhiger Gegenpol zu den großen Festivals.",
+    "lat": 54.1853998,
+    "lng": 9.8220089
   },
   {
     "name": "INDIAN SPIRIT 2027",
