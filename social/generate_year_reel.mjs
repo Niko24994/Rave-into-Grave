@@ -121,9 +121,10 @@ function detectBeat(file, from) {
 const track = musicFile ? path.join(SOUNDS, musicFile) : null;
 const beat = track ? detectBeat(track, musicFrom) : { bpm: 140, period: 60 / 140, offset: 0 };
 const onBeat = t => beat.offset + Math.round((t - beat.offset) / beat.period) * beat.period;
-// Frage und Zahl stehen gleich lang; der Kartenstart (tHook) liegt auf dem Beat
-const tHook = onBeat(2 * (onBeat(2.6) * 0.52 + beat.period + 0.5));
-const tCut = tHook / 2;
+// Die Frage steht eine halbe Sekunde kürzer als die Zahl
+const zahlDauer = onBeat(2 * (onBeat(2.6) * 0.52 + beat.period + 0.5)) / 2;
+const tCut = zahlDauer - 0.5;
+const tHook = tCut + zahlDauer;
 // Einschlagzeiten: jedes Festival 0,22 s, jeder Monat mindestens 1 s
 const times = [];
 let cursor = tHook;
