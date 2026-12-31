@@ -2775,6 +2775,21 @@ const festivals = [
     "anfahrt": "Adresse: Schanzenstraße 6-20, Gebäude 3.12, Köln (Carlswerk Victoria). Der Veranstalter empfiehlt ausdrücklich die Anreise mit der Bahn oder Fahrgemeinschaften, da die Parkmöglichkeiten vor Ort begrenzt sind."
   },
   {
+    "name": "AFFENKÄFIG FESTIVAL 2027",
+    "date": "2027-01-01",
+    "dateDisplay": "1. Januar 2027",
+    "location": "Mendig, Rheinland-Pfalz",
+    "genre": [
+      "Techno",
+      "Electronic"
+    ],
+    "url": "https://www.affenkaefig-festival.de",
+    "soldOut": false,
+    "description": "Elektronisches Musikfestival — 2027 war ausverkauft, Vorverkauf für 2027 hat bereits begonnen.",
+    "lat": 50.3720933,
+    "lng": 7.2812427
+  },
+  {
     "name": "CULTURE RAVE WINTER EDITION 2027",
     "date": "2027-01-05",
     "dateDisplay": "5. Januar 2027",
