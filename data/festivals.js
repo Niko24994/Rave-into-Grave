@@ -1,4 +1,4 @@
-// Daten zuletzt aktualisiert: Dezember 2026
+// Daten zuletzt aktualisiert: Januar 2027
 // Automatisch gepflegt von scraper/fetch_festivals.js — manuelle Einträge bleiben erhalten.
 
 const festivals = [
@@ -2788,6 +2788,22 @@ const festivals = [
     "description": "Elektronisches Musikfestival — 2027 war ausverkauft, Vorverkauf für 2027 hat bereits begonnen.",
     "lat": 50.3720933,
     "lng": 7.2812427
+  },
+  {
+    "name": "TMF TRIER MUSIC FESTIVAL 2027",
+    "date": "2027-01-02",
+    "dateDisplay": "2. Januar 2027",
+    "location": "Messehalle, Messepark Trier",
+    "genre": [
+      "Hardstyle",
+      "Hardcore",
+      "Hard Techno"
+    ],
+    "url": "https://www.harderdates.de/event/tmf-trier-music-festival-2027/",
+    "soldOut": false,
+    "description": "Indoor-Festival der Harder Styles in Trier — Hardstyle, Rawstyle und Uptempo in der Messehalle, vierte Ausgabe.",
+    "lat": 49.741314,
+    "lng": 6.6226356
   },
   {
     "name": "CULTURE RAVE WINTER EDITION 2027",
